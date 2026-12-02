@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-canvas: #fafbfd;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3f5f8;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-hairline: #e2e8f0;
+  --accent-primary: #1d4ed8;
+  --accent-primary-hover: #1e40af;
+  --text-scale: 1;
+}
+
+.dark {
+  --bg-canvas: #090b10;
+  --bg-surface: #10141d;
+  --bg-subtle: #161c28;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-hairline: #1e293b;
+  --accent-primary: #3b82f6;
+  --accent-primary-hover: #60a5fa;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-size: calc(16px * var(--text-scale));
+  scroll-behavior: smooth;
+}
+
+html[data-text-scale="large"] {
+  --text-scale: 1.125;
+}
+
+html[data-text-scale="xlarge"] {
+  --text-scale: 1.25;
+}
+
+html[data-high-contrast="true"] {
+  --border-hairline: #0f172a;
+}
+
+.dark[data-high-contrast="true"] {
+  --border-hairline: #f8fafc;
+}
+
+html[data-high-contrast="true"] .border-slate-200,
+html[data-high-contrast="true"] .border-slate-300 {
+  border-color: #334155;
+}
+
+.dark[data-high-contrast="true"] .dark\:border-slate-800,
+.dark[data-high-contrast="true"] .dark\:border-slate-700 {
+  border-color: #cbd5e1;
+}
+
+html[data-high-contrast="true"] .text-slate-500,
+html[data-high-contrast="true"] .text-slate-600 {
+  color: #0f172a;
+}
+
+.dark[data-high-contrast="true"] .dark\:text-slate-400,
+.dark[data-high-contrast="true"] .dark\:text-slate-300 {
+  color: #f8fafc;
+}
+
+html[data-reduced-motion="reduce"] *,
+html[data-reduced-motion="reduce"] *::before,
+html[data-reduced-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-reduced-motion="auto"] *,
+  html[data-reduced-motion="auto"] *::before,
+  html[data-reduced-motion="auto"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}

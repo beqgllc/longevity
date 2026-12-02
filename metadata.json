@@ -1,0 +1,6 @@
+{
+  "name": "Left to Live",
+  "description": "An evidence-informed longevity estimation platform offering a transparent, privacy-first, population-based statistical estimate of remaining life expectancy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
