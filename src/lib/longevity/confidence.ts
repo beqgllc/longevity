@@ -3,7 +3,7 @@ import type {
   NormalizedAssessmentPayload,
   StatisticalModelDefinition,
   SuitabilityAssessment,
-} from './types';
+} from './types.ts';
 
 export function assessModelDataSuitability(params: {
   payload: NormalizedAssessmentPayload;

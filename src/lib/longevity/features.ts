@@ -3,7 +3,7 @@ import type {
   FeatureExtractionOutput,
   NormalizedAssessmentPayload,
   StatisticalModelDefinition,
-} from './types';
+} from './types.ts';
 
 export function extractBaselineDemographics(payload: NormalizedAssessmentPayload): {
   ageYears: number | null;

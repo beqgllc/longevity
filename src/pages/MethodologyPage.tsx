@@ -1,3 +1,4 @@
+import { ExternalLink, FileText } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { usePreferences } from '../context/PreferencesContext';
 import {
@@ -37,10 +38,10 @@ export function MethodologyPage() {
   );
 
   const [selectedDatasetId, setSelectedDatasetId] = useState(
-    allDatasets[0]?.datasetId ?? ''
+    productionDatasets[0]?.datasetId ?? allDatasets[0]?.datasetId ?? ''
   );
   const [selectedModelId, setSelectedModelId] = useState(
-    allModels[0]?.modelId ?? ''
+    productionModels[0]?.modelId ?? allModels[0]?.modelId ?? ''
   );
 
   const inspectedDataset =
@@ -157,6 +158,39 @@ export function MethodologyPage() {
                       </dd>
                     </div>
                   </dl>
+
+                  {inspectedDataset.openEndedIntervalYears !== undefined && (
+                    <p className="text-xs font-mono-tabular text-slate-600 dark:text-slate-400">
+                      Open-ended {inspectedDataset.ageRange.maxAge}+ life expectancy (<span className="italic">e</span>_{inspectedDataset.ageRange.maxAge}):{' '}
+                      <span className="font-semibold text-slate-900 dark:text-slate-100">
+                        {inspectedDataset.openEndedIntervalYears.toFixed(2)} yrs
+                      </span>
+                    </p>
+                  )}
+
+                  <div className="flex flex-wrap items-center gap-4 text-xs">
+                    <a
+                      href={inspectedDataset.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-medium text-blue-700 underline hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+                    >
+                      <span>Source Record / DOI</span>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+
+                    {inspectedDataset.datasetId.startsWith('us-cdc-nchs-2024-') && (
+                      <a
+                        href="/assets/aistudio/nvsr75-05_43e24a1f.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 font-medium text-blue-700 underline hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+                      >
+                        <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Official CDC PDF (NVSR Vol. 75, No. 5)</span>
+                      </a>
+                    )}
+                  </div>
 
                   <div>
                     <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">

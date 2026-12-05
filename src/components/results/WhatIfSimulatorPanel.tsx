@@ -21,6 +21,7 @@ import { runAssessmentWhatIfSimulation } from '../../services/assessmentSubmissi
 interface WhatIfSimulatorPanelProps {
   originalPayload: NormalizedAssessmentPayload;
   executionMode: EngineExecutionMode;
+  modelId?: string;
 }
 
 const SCENARIO_CONTROLS: {
@@ -87,6 +88,7 @@ const SCENARIO_CONTROLS: {
 export function WhatIfSimulatorPanel({
   originalPayload,
   executionMode,
+  modelId,
 }: WhatIfSimulatorPanelProps) {
   const initialSelections = useMemo(() => {
     const map: Record<string, string> = {};
@@ -153,6 +155,9 @@ export function WhatIfSimulatorPanel({
 
   const baseEst = simulation.baselineResult.estimates;
   const hypoEst = simulation.hypotheticalResult.estimates;
+  const isPeriodBaselineOnly =
+    modelId === 'us-cdc-2024-period-baseline' ||
+    simulation.baselineResult.modelMetadata?.modelId === 'us-cdc-2024-period-baseline';
 
   return (
     <Surface className="p-5 sm:p-7 space-y-6">
@@ -175,6 +180,14 @@ export function WhatIfSimulatorPanel({
           <span>Reset to Original</span>
         </Button>
       </div>
+
+      {isPeriodBaselineOnly && (
+        <DisclosureNotice
+          tone="caution"
+          title="Unadjusted Period Baseline Active — Lifestyle Shifts Do Not Alter Output"
+          body="The active U.S. 2024 CDC/NCHS baseline model reflects age-and-sex period life tables only (HR = 1.00) and does not yet include validated multivariable lifestyle coefficients. Recalculating hypothetical scenarios preserves exact baseline numbers rather than inventing arbitrary year gains; use Inspect Synthetic Math Sandbox above if you wish to audit multivariable What-If sensitivity."
+        />
+      )}
 
       {/* Modifiable Scenario Controls */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

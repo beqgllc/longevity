@@ -271,7 +271,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
         'Population life tables describe statistical averages across large cohorts—not individual destiny. Here is how Left to Live separates data, computation, and disclosure.',
       disclosureTitle: 'Validation Status Disclosure',
       disclosureBody:
-        'Until verified national/WHO actuarial period life tables and peer-reviewed epidemiological hazard ratios are formally bound to a release, any development implementation is explicitly labeled as unvalidated-development. Left to Live never fabricates mortality coefficients or accuracy claims.',
+        'Official CDC/NCHS United States Life Tables, 2024 (NVSR Vol. 75, No. 5) are registered for unadjusted U.S. age-and-sex baseline survival curves (HR = 1.00). Peer-reviewed multivariable lifestyle and clinical hazard ratios remain unattached until external validation is complete, and synthetic math fixtures are strictly isolated from production. Left to Live never fabricates mortality coefficients or accuracy claims.',
       sections: [
         {
           title: '01. Separation of Interface and Calculation',
@@ -555,7 +555,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
         'Las tablas de vida poblacionales describen promedios estadísticos, no certezas individuales.',
       disclosureTitle: 'Aviso de estado de validación',
       disclosureBody:
-        'Mientras no se vinculen tablas actuariales oficiales y literatura epidemiológica validada, cualquier entorno de desarrollo se identifica explícitamente como unvalidated-development.',
+        'Las Tablas de Vida oficiales de EE. UU. 2024 (CDC/NCHS, NVSR Vol. 75, No. 5) están registradas para calcular líneas base por edad y sexo (HR = 1.00). Los coeficientes multivariables de estilo de vida y las tablas de otros países siguen pendientes de validación externa, y los datos sintéticos están bloqueados en producción.',
       sections: [
         {
           title: '01. Separación entre interfaz y cálculo',
@@ -818,7 +818,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       subtitle: 'Les tables de mortalité décrivent des moyennes statistiques, jamais un destin individuel.',
       disclosureTitle: 'Divulgation du statut de validation',
       disclosureBody:
-        'Tant que des tables actuarielles officielles et des références épidémiologiques vérifiées ne sont pas raccordées, toute version de développement est signalée comme unvalidated-development.',
+        'Les tables officielles américaines de mortalité 2024 (CDC/NCHS, NVSR Vol. 75, No. 5) sont intégrées pour la ligne de base par âge et sexe (HR = 1,00). Les coefficients multivariés liés au mode de vie et les autres pays restent en attente de validation externe, et les données synthétiques sont isolées hors production.',
       sections: [
         {
           title: '01. Séparation interface / calcul',
@@ -1042,7 +1042,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       subtitle: '人口生命表反映的是群体统计期望，而非个人命运预测。',
       disclosureTitle: '验证状态披露',
       disclosureBody:
-        '在正式接入权威国家/WHO 生命表与同行评审流行病学参数前，开发阶段模型一律明确标注为 unvalidated-development。',
+        '美国 2024 年官方完全生命表（CDC/NCHS，NVSR 第 75 卷第 5 期）已接入，用于计算按年龄与性别划分的未调整基准（HR = 1.00）。多变量生活方式风险系数及其他国家数据仍在等待外部同行评审验证，所有合成测试数据严格隔离于生产环境之外。',
       sections: [
         {
           title: '01. 界面与计算引擎严格分离',
@@ -1267,7 +1267,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
       subtitle: 'Таблицы дожития отражают статистические средние, а не индивидуальный прогноз.',
       disclosureTitle: 'Раскрытие статуса валидации',
       disclosureBody:
-        'До подключения проверенных таблиц смертности ВОЗ/национальных служб любая тестовая модель явно помечается как unvalidated-development.',
+        'Официальные таблицы дожития США за 2024 год (CDC/NCHS, NVSR Vol. 75, No. 5) подключены для расчёта базовых кривых по возрасту и полу (HR = 1.00). Многофакторные коэффициенты образа жизни и таблицы других стран ожидают внешней валидации, а синтетические данные строго изолированы от продакшена.',
       sections: [
         {
           title: '01. Разделение интерфейса и вычислений',

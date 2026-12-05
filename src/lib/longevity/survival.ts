@@ -3,7 +3,7 @@ import type {
   MortalityDataset,
   StatisticalModelDefinition,
   SurvivalCurvePoint,
-} from './types';
+} from './types.ts';
 
 export function computeLogHazardAtAge(params: {
   age: number;
@@ -142,9 +142,16 @@ export function computeSurvivalCurve(params: {
     const nextAdjustedSurvival = cumulativeSurvival * (1 - adjustedQx);
     const nextBaselineSurvival = baselineCumulativeSurvival * (1 - baselineQx);
 
-    // Trapezoidal life-table integration: 0.5 * (S(t) + S(t+1)) gives standard actuarial e_x accuracy
-    estimatedRemainingYears += 0.5 * (cumulativeSurvival + nextAdjustedSurvival);
-    baselineRemainingYears += 0.5 * (baselineCumulativeSurvival + nextBaselineSurvival);
+    if (age === maxAge && dataset.openEndedIntervalYears !== undefined && adjustedQx >= 1) {
+      const scaledOpenInterval =
+        dataset.openEndedIntervalYears / Math.pow(Math.max(0.25, hazardRatio), 0.5);
+      estimatedRemainingYears += cumulativeSurvival * scaledOpenInterval;
+      baselineRemainingYears += baselineCumulativeSurvival * dataset.openEndedIntervalYears;
+    } else {
+      // Trapezoidal life-table integration: 0.5 * (S(t) + S(t+1)) gives standard actuarial e_x accuracy
+      estimatedRemainingYears += 0.5 * (cumulativeSurvival + nextAdjustedSurvival);
+      baselineRemainingYears += 0.5 * (baselineCumulativeSurvival + nextBaselineSurvival);
+    }
 
     cumulativeSurvival = nextAdjustedSurvival;
     baselineCumulativeSurvival = nextBaselineSurvival;

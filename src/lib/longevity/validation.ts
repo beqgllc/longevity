@@ -2,7 +2,7 @@ import type {
   EngineExecutionMode,
   MortalityDataset,
   StatisticalModelDefinition,
-} from './types';
+} from './types.ts';
 
 export interface ValidationCheckOutput {
   valid: boolean;

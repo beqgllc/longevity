@@ -2,14 +2,70 @@ import type {
   CompatibilityCheckResult,
   MortalityDataset,
   StatisticalModelDefinition,
-} from '../types';
+} from '../types.ts';
+
+/**
+ * Production Baseline Actuarial Life-Table Model (United States, 2024).
+ * Computes exact period life-table expectations (e_x) and survival curves S(t)
+ * from official CDC/NCHS NVSR Vol. 75, No. 5 tables.
+ * Contains ZERO invented lifestyle or clinical hazard coefficients (HR = 1.0).
+ */
+export const US_CDC_2024_PERIOD_BASELINE_MODEL: StatisticalModelDefinition = {
+  modelId: 'us-cdc-2024-period-baseline',
+  version: '2024.nvsr75-05-baseline',
+  name: 'U.S. 2024 Period Life-Table Baseline (CDC/NCHS NVSR 75-05)',
+  developmentPopulation: 'Complete 2024 U.S. resident population (NVSS deaths, U.S. Census blended base, 2024 CMS Medicare ages 66–99)',
+  validationPopulation: 'Official NCHS national life tables published August 25, 2026 (unadjusted for individual lifestyle/clinical covariates)',
+  supportedPopulation: {
+    countryCodes: ['US'],
+    regions: null,
+    sexClassifications: ['male', 'female'],
+    minAge: 18,
+    maxAge: 100,
+  },
+  compatibleDatasetIds: [
+    'us-cdc-nchs-2024-male-v1',
+    'us-cdc-nchs-2024-female-v1',
+  ],
+  referenceCategories: {},
+  featureDefinitions: [],
+  coefficients: [],
+  interactions: [],
+  missingDataStrategy: {
+    undisclosedPolicy: 'explicit-missing-category-never-negative',
+    maxMissingCriticalRatio: 0.5,
+    uncertaintyPenaltyPerMissingOptional: 0.02,
+  },
+  validationResults: {
+    cStatistic: null,
+    calibrationSlope: null,
+    notes:
+      'Exact official CDC/NCHS 2024 period life-table baseline (age and sex at birth only). No multivariable lifestyle or clinical hazard ratios are applied until externally validated coefficients are bound.',
+  },
+  calibrationInfo: 'Official NCHS complete period life tables (Tables 2 & 3); unadjusted baseline (hazardRatio = 1.0).',
+  sourceDocumentation: [
+    {
+      title: 'United States Life Tables, 2024 (National Vital Statistics Reports, Vol. 75, No. 5)',
+      organization: 'Centers for Disease Control and Prevention — National Center for Health Statistics',
+      url: 'https://dx.doi.org/10.15620/cdc/252458',
+      publishedYear: 2026,
+    },
+  ],
+  modelLimitations: [
+    'Reflects national U.S. 2024 period mortality by age and biological sex only; individual lifestyle, medical, and socioeconomic answers are not yet weighted because no validated multivariable hazard model is bound.',
+    'Period life tables represent a hypothetical cohort experiencing 2024 death rates throughout life, not future mortality projections.',
+    'Does not apply to non-U.S. countries or intersex/undisclosed sex classifications.',
+  ],
+  isSyntheticOnly: false,
+};
 
 /**
  * Production Statistical Model Registry.
- * Intentionally contains NO fabricated hazard ratios or invented coefficients.
- * Only externally validated multivariable models may be registered here.
+ * Contains only verified models with zero fabricated hazard coefficients.
  */
-export const PRODUCTION_STATISTICAL_MODELS: StatisticalModelDefinition[] = [];
+export const PRODUCTION_STATISTICAL_MODELS: StatisticalModelDefinition[] = [
+  US_CDC_2024_PERIOD_BASELINE_MODEL,
+];
 
 /**
  * SYNTHETIC DEVELOPMENT-ONLY MODEL.

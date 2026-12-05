@@ -1,12 +1,13 @@
-import type { MortalityDataset } from '../types';
+import type { MortalityDataset } from '../types.ts';
+import { US_2024_CDC_NVSR_75_05_DATASETS } from './us2024Nvsr7505.ts';
 
 /**
  * Production Mortality Dataset Registry.
- * Intentionally contains NO invented mortality rates.
- * Verified national / WHO actuarial life tables can be registered here once
- * formally licensed, calibrated, and validated.
+ * Contains only verified official actuarial life tables (no invented mortality rates).
  */
-export const PRODUCTION_MORTALITY_DATASETS: MortalityDataset[] = [];
+export const PRODUCTION_MORTALITY_DATASETS: MortalityDataset[] = [
+  ...US_2024_CDC_NVSR_75_05_DATASETS,
+];
 
 /**
  * SYNTHETIC DEVELOPMENT-ONLY DATASET.
@@ -112,8 +113,15 @@ export function findMatchingMortalityDataset(params: {
     extraDatasets: params.extraDatasets,
   });
 
+  const orderedCandidates = params.includeSynthetic
+    ? [
+        ...candidates.filter((d) => d.isSynthetic),
+        ...candidates.filter((d) => !d.isSynthetic),
+      ]
+    : candidates;
+
   // Prefer exact country + region match first, then country-level (region === null)
-  const regionMatch = candidates.find(
+  const regionMatch = orderedCandidates.find(
     (d) =>
       d.countryCode === params.countryCode &&
       params.region !== null &&
@@ -125,7 +133,7 @@ export function findMatchingMortalityDataset(params: {
   if (regionMatch) return regionMatch;
 
   return (
-    candidates.find(
+    orderedCandidates.find(
       (d) =>
         d.countryCode === params.countryCode &&
         d.region === null &&

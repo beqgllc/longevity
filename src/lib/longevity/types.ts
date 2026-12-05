@@ -1,4 +1,4 @@
-import type { NormalizedAnswerValue } from '../../data/questionnaire';
+import type { NormalizedAnswerValue } from '../../data/questionnaire.ts';
 
 export type EngineExecutionMode = 'production' | 'development-synthetic';
 
@@ -26,6 +26,8 @@ export interface MortalityDataset {
   };
   /** Annual conditional probability of death q_x indexed by integer age x */
   annualMortalityProbabilities: Record<number, number>;
+  /** Exact remaining person-years per survivor at the open-ended closing age (L_omega / l_omega) */
+  openEndedIntervalYears?: number;
   /** Optional annual baseline standard error for population mortality uncertainty */
   annualMortalityStandardErrors?: Record<number, number>;
   dataLimitations: string[];

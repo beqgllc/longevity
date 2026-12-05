@@ -2,7 +2,7 @@ import type {
   FeatureExtractionOutput,
   RiskFactorContribution,
   StatisticalModelDefinition,
-} from './types';
+} from './types.ts';
 
 export function buildRiskBreakdown(params: {
   extracted: FeatureExtractionOutput;

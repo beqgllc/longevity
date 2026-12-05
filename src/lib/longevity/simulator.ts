@@ -1,9 +1,9 @@
-import { calculateLongevityEstimate, type CalculateLongevityOptions } from './engine';
+import { calculateLongevityEstimate, type CalculateLongevityOptions } from './engine.ts';
 import type {
   NormalizedAssessmentPayload,
   WhatIfScenarioChange,
   WhatIfSimulationResult,
-} from './types';
+} from './types.ts';
 
 /**
  * Only explicitly supported, non-medical-treatment lifestyle scenarios are allowed in the What-If simulator.

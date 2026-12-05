@@ -1,11 +1,11 @@
-import { computeSurvivalCurve } from './survival';
+import { computeSurvivalCurve } from './survival.ts';
 import type {
   FeatureExtractionOutput,
   MortalityDataset,
   StatisticalModelDefinition,
   SurvivalCurvePoint,
   UncertaintyBreakdown,
-} from './types';
+} from './types.ts';
 
 /**
  * Deterministic Mulberry32 PRNG seeded from assessment attributes so identical

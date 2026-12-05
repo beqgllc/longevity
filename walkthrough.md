@@ -52,14 +52,14 @@ Removed server secret variable identifiers from the unconfigured-environment hel
 ## Prioritized Defect & Blocker Report
 
 ### P0 — Critical Scientific & Production Blockers
-1. **No Validated Production Mortality Datasets Registered (`PRODUCTION_MORTALITY_DATASETS` is empty)**
-   - **Affected Module**: `src/lib/longevity/datasets/registry.ts`
-   - **Finding**: By design (to prevent fabricated mortality rates), no national or WHO period life tables are bundled in production. All production assessment requests return `status: 'unavailable-model'`.
-   - **Required Resolution**: Ingest, version, and verify externally sourced national/WHO life tables (`q_x`) with documented publication years, URLs, and limitations.
-2. **No Externally Validated Multivariable Survival Model Registered (`PRODUCTION_STATISTICAL_MODELS` is empty)**
+1. **International / Non-U.S. Mortality Datasets Pending (U.S. 2024 CDC/NCHS Registered)**
+   - **Affected Module**: `src/lib/longevity/datasets/registry.ts`, `src/lib/longevity/datasets/us2024Nvsr7505.ts`
+   - **Finding**: Official CDC/NCHS *United States Life Tables, 2024* (NVSR Vol. 75, No. 5 — Total, Male, Female `q_x` ages `0..100`) are now registered for production U.S. baselines. Non-U.S. countries and intersex classifications remain unmapped and intentionally decline production estimates (`unavailable-model` / `unsupported-population`).
+   - **Required Resolution**: Ingest, version, and verify non-U.S. WHO/national life tables (`q_x`) with documented publication years and URLs before non-U.S. launch.
+2. **Externally Validated Multivariable Survival Coefficients Pending (U.S. Baseline Active at HR = 1.00)**
    - **Affected Module**: `src/lib/longevity/models/registry.ts`
-   - **Finding**: No peer-reviewed Cox/competing-risk model coefficients or external calibration metrics (C-statistic, calibration slope) are registered for production.
-   - **Required Resolution**: Bind an externally validated statistical model matching the registered production mortality datasets and document reference categories, interactions, and calibration results.
+   - **Finding**: `US_CDC_2024_PERIOD_BASELINE_MODEL` (`us-cdc-2024-period-baseline`) is registered for production U.S. Male/Female baseline survival curves (`HR = 1.00`), accurately reproducing CDC/NCHS `e_x`. Peer-reviewed multivariable Cox/competing-risk lifestyle and clinical coefficients (and external C-statistic / calibration metrics) are not yet bound.
+   - **Required Resolution**: Bind an externally validated multivariable statistical model when peer-reviewed coefficients, reference categories, interactions, and calibration results are verified.
 3. **Production Environment Secrets & Database Migrations Not Provisioned in Runtime**
    - **Affected Modules**: `server.ts`, `src/services/supabaseClient.ts`, `supabase/migrations/0001_left_to_live_schema.sql`
    - **Finding**: Supabase URL/keys, Stripe keys/webhook secret, and Gemini API key are not populated in the sandbox environment, and SQL migrations have not yet been executed against a live PostgreSQL instance.

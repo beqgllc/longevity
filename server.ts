@@ -6,10 +6,10 @@ import { GoogleGenAI } from '@google/genai';
 import { createClient } from '@supabase/supabase-js';
 import Stripe from 'stripe';
 import { z } from 'zod';
-import { calculateLongevityEstimate } from './src/lib/longevity/engine';
-import { runWhatIfSimulation } from './src/lib/longevity/simulator';
-import type { NormalizedAssessmentPayload, WhatIfScenarioChange } from './src/lib/longevity/types';
-import { APPROVED_EVIDENCE_LIBRARY } from './src/lib/recommendations/roadmap';
+import { calculateLongevityEstimate } from './src/lib/longevity/engine.ts';
+import { runWhatIfSimulation } from './src/lib/longevity/simulator.ts';
+import type { NormalizedAssessmentPayload, WhatIfScenarioChange } from './src/lib/longevity/types.ts';
+import { APPROVED_EVIDENCE_LIBRARY } from './src/lib/recommendations/roadmap.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

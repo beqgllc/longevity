@@ -1,4 +1,4 @@
-import { ArrowLeft, FlaskConical, ShieldAlert } from 'lucide-react';
+import { ArrowLeft, ExternalLink, FileText, FlaskConical, ShieldAlert } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import {
   Area,
@@ -54,6 +54,10 @@ export function AssessmentOutcomeView({
 
   const result = activeSubmission.calculationResult;
   const est = result.estimates;
+  const isPeriodBaselineOnly =
+    result.modelMetadata?.modelId === 'us-cdc-2024-period-baseline';
+  const isCdcNvsrDataset =
+    result.datasetMetadata?.datasetId.startsWith('us-cdc-nchs-2024-') ?? false;
 
   const survivalChartData = useMemo(() => {
     if (!est) return [];
@@ -185,16 +189,47 @@ export function AssessmentOutcomeView({
         </Surface>
       ) : (
         <>
-          {inspectionMode === 'development-synthetic' && (
-            <div className="flex justify-end">
-              <Button
-                variant="ghost"
-                onClick={() => setInspectionMode('production')}
-              >
-                Return to Production Guard Mode
-              </Button>
-            </div>
+          {isPeriodBaselineOnly && !result.isSyntheticResult && (
+            <DisclosureNotice
+              tone="neutral"
+              title="Official U.S. 2024 Period Life-Table Baseline Active (Age & Sex Only)"
+              body="This production estimate uses the official CDC/NCHS United States Life Tables, 2024 (NVSR Vol. 75, No. 5) with an unadjusted hazard ratio (HR = 1.00). Individual lifestyle, behavioral, and medical history responses are collected cleanly but do not adjust this baseline until an externally validated multivariable survival model is registered."
+            />
           )}
+
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            {isCdcNvsrDataset && (
+              <a
+                href="/assets/aistudio/nvsr75-05_43e24a1f.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-blue-600 dark:border-slate-700 dark:bg-[#161C28] dark:text-slate-100 dark:hover:bg-slate-800"
+              >
+                <FileText className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+                <span>Inspect CDC/NCHS 2024 Life Tables PDF (NVSR 75-05)</span>
+                <ExternalLink className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+              </a>
+            )}
+
+            <div className="ml-auto flex flex-wrap items-center gap-2">
+              {inspectionMode === 'development-synthetic' ? (
+                <Button
+                  variant="secondary"
+                  onClick={() => setInspectionMode('production')}
+                >
+                  Return to Production Baseline
+                </Button>
+              ) : (
+                <Button
+                  variant="ghost"
+                  onClick={() => setInspectionMode('development-synthetic')}
+                >
+                  <FlaskConical className="h-4 w-4" aria-hidden="true" />
+                  <span>Inspect Synthetic Math Sandbox</span>
+                </Button>
+              )}
+            </div>
+          </div>
 
           {/* Primary KPI Summary Grid */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -265,7 +300,9 @@ export function AssessmentOutcomeView({
                 Cumulative Survival Probability Curve S(t)
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-300">
-                Compares your population mortality baseline against the multivariable adjusted survival curve from your current age.
+                {isPeriodBaselineOnly
+                  ? 'Displays the unadjusted U.S. 2024 CDC/NCHS period survival curve S(t) from your current age (HR = 1.00).'
+                  : 'Compares your population mortality baseline against the multivariable adjusted survival curve from your current age.'}
               </p>
             </div>
 
@@ -312,39 +349,52 @@ export function AssessmentOutcomeView({
                 {result.disclosures.causalAttributionNotice}
               </p>
 
-              <div className="h-56 w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart
-                    data={riskChartData}
-                    layout="vertical"
-                    margin={{ top: 4, right: 20, left: 20, bottom: 4 }}
-                  >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" strokeOpacity={0.2} />
-                    <XAxis type="number" domain={[0.5, 'auto']} tick={{ fontSize: 11 }} />
-                    <YAxis dataKey="factor" type="category" width={120} tick={{ fontSize: 11 }} />
-                    <Tooltip />
-                    <Bar dataKey="hazardRatio" name="Applied Hazard Ratio" fill="#2563eb" radius={[0, 4, 4, 0]} />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-
-              <div className="divide-y divide-slate-200 dark:divide-slate-800">
-                {est.riskBreakdown.map((item) => (
-                  <div key={item.factorKey} className="py-3 space-y-1">
-                    <div className="flex items-center justify-between gap-3 text-sm">
-                      <span className="font-medium text-slate-900 dark:text-slate-100">
-                        {item.label}
-                      </span>
-                      <span className="font-mono-tabular text-xs font-semibold text-slate-700 dark:text-slate-300">
-                        HR {item.appliedHazardRatio.toFixed(2)}
-                      </span>
-                    </div>
-                    <p className="text-xs text-slate-600 dark:text-slate-400">
-                      {item.explanation}
-                    </p>
+              {riskChartData.length === 0 ? (
+                <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-xs sm:text-sm text-slate-600 dark:border-slate-800 dark:bg-[#161C28] dark:text-slate-300 space-y-2">
+                  <p className="font-semibold text-slate-900 dark:text-slate-100">
+                    Baseline Actuarial Model (Zero Lifestyle Hazard Weights Applied)
+                  </p>
+                  <p className="leading-relaxed">
+                    Under <span className="font-mono-tabular">{result.modelMetadata?.modelId}</span>, every lifestyle and clinical predictor carries a neutral multiplier (<span className="font-mono-tabular">HR = 1.00</span>) because no peer-reviewed multivariable hazard model has been attached yet. Left to Live never fabricates mortality multipliers.
+                  </p>
+                </div>
+              ) : (
+                <>
+                  <div className="h-56 w-full">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart
+                        data={riskChartData}
+                        layout="vertical"
+                        margin={{ top: 4, right: 20, left: 20, bottom: 4 }}
+                      >
+                        <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" strokeOpacity={0.2} />
+                        <XAxis type="number" domain={[0.5, 'auto']} tick={{ fontSize: 11 }} />
+                        <YAxis dataKey="factor" type="category" width={120} tick={{ fontSize: 11 }} />
+                        <Tooltip />
+                        <Bar dataKey="hazardRatio" name="Applied Hazard Ratio" fill="#2563eb" radius={[0, 4, 4, 0]} />
+                      </BarChart>
+                    </ResponsiveContainer>
                   </div>
-                ))}
-              </div>
+
+                  <div className="divide-y divide-slate-200 dark:divide-slate-800">
+                    {est.riskBreakdown.map((item) => (
+                      <div key={item.factorKey} className="py-3 space-y-1">
+                        <div className="flex items-center justify-between gap-3 text-sm">
+                          <span className="font-medium text-slate-900 dark:text-slate-100">
+                            {item.label}
+                          </span>
+                          <span className="font-mono-tabular text-xs font-semibold text-slate-700 dark:text-slate-300">
+                            HR {item.appliedHazardRatio.toFixed(2)}
+                          </span>
+                        </div>
+                        <p className="text-xs text-slate-600 dark:text-slate-400">
+                          {item.explanation}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
             </Surface>
 
             <Surface className="p-5 sm:p-7 space-y-5">
@@ -389,6 +439,19 @@ export function AssessmentOutcomeView({
                   <p className="font-mono-tabular">
                     Dataset: {result.datasetMetadata.datasetId}@{result.datasetMetadata.datasetVersion} ({result.datasetMetadata.sourceOrganization})
                   </p>
+                  {result.datasetMetadata.sourceUrl && (
+                    <p>
+                      Official Source:{' '}
+                      <a
+                        href={result.datasetMetadata.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-blue-700 underline hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+                      >
+                        {result.datasetMetadata.sourceUrl}
+                      </a>
+                    </p>
+                  )}
                   <ul className="list-disc pl-5 space-y-1 pt-1">
                     {result.modelMetadata.limitations.map((lim) => (
                       <li key={lim}>{lim}</li>
@@ -403,6 +466,7 @@ export function AssessmentOutcomeView({
           <WhatIfSimulatorPanel
             originalPayload={normalizedPayload}
             executionMode={inspectionMode}
+            modelId={result.modelMetadata?.modelId}
           />
         </>
       )}

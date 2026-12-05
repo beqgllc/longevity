@@ -1,18 +1,18 @@
-import { assessModelDataSuitability } from './confidence';
-import { findMatchingMortalityDataset } from './datasets/registry';
-import { extractBaselineDemographics, extractModelFeatures } from './features';
-import { selectCompatibleModelForDataset } from './models/registry';
-import { buildRiskBreakdown } from './risk-breakdown';
-import { computeSurvivalCurve } from './survival';
+import { assessModelDataSuitability } from './confidence.ts';
+import { findMatchingMortalityDataset } from './datasets/registry.ts';
+import { extractBaselineDemographics, extractModelFeatures } from './features.ts';
+import { selectCompatibleModelForDataset } from './models/registry.ts';
+import { buildRiskBreakdown } from './risk-breakdown.ts';
+import { computeSurvivalCurve } from './survival.ts';
 import type {
   EngineExecutionMode,
   LongevityCalculationResult,
   MortalityDataset,
   NormalizedAssessmentPayload,
   StatisticalModelDefinition,
-} from './types';
-import { computeUncertaintyIntervals } from './uncertainty';
-import { validateMortalityDataset, validateStatisticalModel } from './validation';
+} from './types.ts';
+import { computeUncertaintyIntervals } from './uncertainty.ts';
+import { validateMortalityDataset, validateStatisticalModel } from './validation.ts';
 
 export interface CalculateLongevityOptions {
   executionMode?: EngineExecutionMode;

@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { SYNTHETIC_DEV_DATASETS } from '../src/lib/longevity/datasets/registry';
+import {
+  PRODUCTION_MORTALITY_DATASETS,
+  SYNTHETIC_DEV_DATASETS,
+} from '../src/lib/longevity/datasets/registry';
+import { US_2024_CDC_NVSR_75_05_DATASETS } from '../src/lib/longevity/datasets/us2024Nvsr7505';
 import { calculateLongevityEstimate } from '../src/lib/longevity/engine';
 import {
   SYNTHETIC_DEV_MODEL_V1,
+  US_CDC_2024_PERIOD_BASELINE_MODEL,
   checkModelDatasetCompatibility,
 } from '../src/lib/longevity/models/registry';
 import { runWhatIfSimulation } from '../src/lib/longevity/simulator';
@@ -12,6 +17,10 @@ import type {
   NormalizedAssessmentPayload,
   StatisticalModelDefinition,
 } from '../src/lib/longevity/types';
+import {
+  validateMortalityDataset,
+  validateStatisticalModel,
+} from '../src/lib/longevity/validation';
 
 function makeFixturePayload(overrides: Record<string, any> = {}): NormalizedAssessmentPayload {
   const baseAnswers: NormalizedAssessmentPayload['answersByQuestionId'] = {
@@ -38,12 +47,90 @@ function makeFixturePayload(overrides: Record<string, any> = {}): NormalizedAsse
 }
 
 describe('Longevity Statistical Engine & Mathematical Verification', () => {
-  it('blocks synthetic datasets and models in production mode and returns unavailable-model', () => {
-    const payload = makeFixturePayload();
-    const res = calculateLongevityEstimate(payload, { executionMode: 'production' });
-    expect(res.status).toBe('unavailable-model');
-    expect(res.estimates).toBeNull();
+  it('blocks synthetic datasets and models in production mode and verifies non-US fallback', () => {
+    expect(validateMortalityDataset(SYNTHETIC_DEV_DATASETS[0], 'production').valid).toBe(false);
+    expect(validateStatisticalModel(SYNTHETIC_DEV_MODEL_V1, 'production').valid).toBe(false);
+
+    const jpPayload = makeFixturePayload({
+      q03_country_residence: {
+        questionId: 'q03_country_residence',
+        variableName: 'country_region',
+        status: 'answered',
+        normalizedValue: { countryCode: 'JP', region: null },
+      },
+    });
+    const jpRes = calculateLongevityEstimate(jpPayload, { executionMode: 'production' });
+    expect(jpRes.status).toBe('unavailable-model');
+    expect(jpRes.estimates).toBeNull();
+    expect(jpRes.isSyntheticResult).toBe(false);
+  });
+
+  it('reproduces official CDC/NCHS 2024 U.S. life-table e_x benchmarks in production mode without synthetic data', () => {
+    expect(PRODUCTION_MORTALITY_DATASETS.length).toBeGreaterThanOrEqual(3);
+
+    const usFemale45 = makeFixturePayload();
+    const res = calculateLongevityEstimate(usFemale45, { executionMode: 'production' });
+    expect(res.status).toBe('calculated');
     expect(res.isSyntheticResult).toBe(false);
+    expect(res.modelMetadata?.modelId).toBe('us-cdc-2024-period-baseline');
+    expect(res.datasetMetadata?.datasetId).toBe('us-cdc-nchs-2024-female-v1');
+    expect(res.estimates?.combinedHazardRatioAtBaselineAge).toBe(1);
+    expect(res.estimates?.riskBreakdown).toHaveLength(0);
+
+    // Cross-check NVSR Vol. 75, No. 5 Table A / Tables 1–3 official e_x benchmarks
+    const maleDataset = US_2024_CDC_NVSR_75_05_DATASETS.find(
+      (d) => d.datasetId === 'us-cdc-nchs-2024-male-v1'
+    )!;
+    const femaleDataset = US_2024_CDC_NVSR_75_05_DATASETS.find(
+      (d) => d.datasetId === 'us-cdc-nchs-2024-female-v1'
+    )!;
+    const totalDataset = US_2024_CDC_NVSR_75_05_DATASETS.find(
+      (d) => d.datasetId === 'us-cdc-nchs-2024-total-v1'
+    )!;
+
+    const male20 = computeSurvivalCurve({
+      currentAge: 20,
+      dataset: maleDataset,
+      features: [],
+      model: US_CDC_2024_PERIOD_BASELINE_MODEL,
+    });
+    const male65 = computeSurvivalCurve({
+      currentAge: 65,
+      dataset: maleDataset,
+      features: [],
+      model: US_CDC_2024_PERIOD_BASELINE_MODEL,
+    });
+    const female20 = computeSurvivalCurve({
+      currentAge: 20,
+      dataset: femaleDataset,
+      features: [],
+      model: US_CDC_2024_PERIOD_BASELINE_MODEL,
+    });
+    const female65 = computeSurvivalCurve({
+      currentAge: 65,
+      dataset: femaleDataset,
+      features: [],
+      model: US_CDC_2024_PERIOD_BASELINE_MODEL,
+    });
+    const total40 = computeSurvivalCurve({
+      currentAge: 40,
+      dataset: totalDataset,
+      features: [],
+      model: US_CDC_2024_PERIOD_BASELINE_MODEL,
+    });
+    const total85 = computeSurvivalCurve({
+      currentAge: 85,
+      dataset: totalDataset,
+      features: [],
+      model: US_CDC_2024_PERIOD_BASELINE_MODEL,
+    });
+
+    expect(male20.baselineRemainingYears).toBeCloseTo(57.4, 1);
+    expect(male65.baselineRemainingYears).toBeCloseTo(18.4, 1);
+    expect(female20.baselineRemainingYears).toBeCloseTo(62.1, 1);
+    expect(female65.baselineRemainingYears).toBeCloseTo(20.8, 1);
+    expect(total40.baselineRemainingYears).toBeCloseTo(41.0, 1);
+    expect(total85.baselineRemainingYears).toBeCloseTo(6.7, 1);
   });
 
   it('computes exact proportional hazards adjustedQx = 1 - (1 - baselineQx)^HR', () => {

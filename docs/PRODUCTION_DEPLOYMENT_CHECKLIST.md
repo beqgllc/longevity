@@ -5,8 +5,9 @@
 ---
 
 ## 1. Critical Scientific & Statistical Blockers (Must Resolve Before Launch)
-- [ ] **Register Validated Production Mortality Datasets**: `PRODUCTION_MORTALITY_DATASETS` in `src/lib/longevity/datasets/registry.ts` is intentionally empty. Attach verified WHO / national statistical office period life tables with full source URLs, publication years, and regional coverage.
-- [ ] **Register Externally Validated Statistical Models**: `PRODUCTION_STATISTICAL_MODELS` in `src/lib/longevity/models/registry.ts` is intentionally empty. Attach peer-reviewed multivariable survival coefficients, calibration slopes, C-statistics, and model-to-dataset compatibility mappings.
+- [x] **Register U.S. Official 2024 Baseline Mortality Datasets**: Official CDC/NCHS complete period life tables (`United States Life Tables, 2024`, NVSR Vol. 75, No. 5 — Total, Male, and Female `q_x` ages 0–100) are registered in `src/lib/longevity/datasets/us2024Nvsr7505.ts` with `us-cdc-2024-period-baseline` (`HR = 1.00`).
+- [ ] **Expand International Mortality Coverage**: Register verified WHO / non-U.S. national period life tables (`q_x`) for supported non-U.S. countries with full source URLs, publication years, and regional coverage.
+- [ ] **Register Externally Validated Multivariable Statistical Models**: Bind peer-reviewed Cox/competing-risk survival coefficients, calibration slopes, and C-statistics to replace or supplement the unadjusted U.S. baseline model (`us-cdc-2024-period-baseline` currently applies `HR = 1.00` without lifestyle modifiers).
 - [x] **Synthetic Isolation Verified**: `SYNTHETIC_DEV_DATASETS` and `SYNTHETIC_DEV_MODEL_V1` are strictly blocked when `executionMode === 'production'`.
 
 ---

@@ -1,4 +1,4 @@
-import type { NormalizedAssessmentPayload, RiskFactorContribution } from '../longevity/types';
+import type { NormalizedAssessmentPayload, RiskFactorContribution } from '../longevity/types.ts';
 
 export interface ScientificReference {
   title: string;
