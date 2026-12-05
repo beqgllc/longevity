@@ -67,13 +67,14 @@ export function TopBar({ activeRoute, onNavigate }: TopBarProps) {
 
           {/* Zone 3: Single primary action CTA + mobile drawer trigger */}
           <div className="flex items-center gap-2 shrink-0">
-            <Button
-              variant="primary"
-              onClick={() => handleSelect('assessment')}
-              className="hidden sm:inline-flex"
-            >
-              {t.nav.startAssessment}
-            </Button>
+            <div className="hidden sm:block">
+              <Button
+                variant="primary"
+                onClick={() => handleSelect('assessment')}
+              >
+                {t.nav.startAssessment}
+              </Button>
+            </div>
 
             <button
               type="button"
