@@ -43,6 +43,11 @@ describe('questionnaire and results localization', () => {
       expect(copy.eyebrow.trim()).not.toBe('');
       expect(copy.dashboardTitle.trim()).not.toBe('');
       expect(copy.prognosisTitle.trim()).not.toBe('');
+      expect(copy.populationEstimateNotice.trim()).not.toBe('');
+      expect(copy.causalAttributionNotice.trim()).not.toBe('');
+      expect(copy.modelPrefix.trim()).not.toBe('');
+      expect(copy.datasetPrefix.trim()).not.toBe('');
+      expect(copy.appliedHazardRatio.trim()).not.toBe('');
       expect(copy.suitabilityLevels.high.trim()).not.toBe('');
       expect(copy.suitabilityLevels.moderate.trim()).not.toBe('');
       expect(copy.suitabilityLevels.limited.trim()).not.toBe('');
