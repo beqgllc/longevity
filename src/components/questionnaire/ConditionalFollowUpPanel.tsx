@@ -4,6 +4,7 @@ import type {
   RawQuestionValue,
 } from '../../data/questionnaire';
 import { QUESTION_UI_TRANSLATIONS } from '../../i18n/questionnaireTranslations';
+import { translateAnswerOption } from '../../i18n/answerOptionTranslations';
 
 interface ConditionalFollowUpPanelProps {
   groups: ConditionalFollowUpDefinition[];
@@ -102,7 +103,7 @@ export function ConditionalFollowUpPanel({
                                 : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#10141D] dark:text-slate-300 dark:hover:bg-slate-800/60'
                             }`}
                           >
-                            {opt.label}
+                            {translateAnswerOption(preferences.language, opt.value, opt.label)}
                           </button>
                         );
                       })}
@@ -139,7 +140,7 @@ export function ConditionalFollowUpPanel({
                                 : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#10141D] dark:text-slate-300 dark:hover:bg-slate-800/60'
                             }`}
                           >
-                            {opt.label}
+                            {translateAnswerOption(preferences.language, opt.value, opt.label)}
                           </button>
                         );
                       })}
