@@ -157,3 +157,29 @@ create policy "Users can read own premium entitlement"
   using (auth.uid() = user_id);
 
 -- Note: stripe_webhook_events intentionally has zero client RLS policies so only service_role can read/write.
+
+
+-- Explicit Data API privileges are required for newly created public tables.
+-- RLS remains the row-level authorization boundary for authenticated users.
+grant usage on schema public to authenticated, service_role;
+
+grant select, insert, update, delete
+  on public.user_profiles to authenticated;
+
+grant select, insert, delete
+  on public.saved_assessments to authenticated;
+
+grant select, insert, delete
+  on public.hypothetical_scenarios to authenticated;
+
+grant select, insert, update, delete
+  on public.roadmap_progress to authenticated;
+
+grant select
+  on public.premium_entitlements to authenticated;
+
+-- Only trusted server-side code using the service role can mutate entitlements
+-- or record webhook events. Never expose the service-role key to the browser.
+grant select, insert, update, delete
+  on public.premium_entitlements, public.stripe_webhook_events
+  to service_role;
