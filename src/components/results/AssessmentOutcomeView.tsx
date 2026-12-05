@@ -111,7 +111,7 @@ export function AssessmentOutcomeView({
       <DisclosureNotice
         tone="neutral"
         title={copy.prognosisTitle}
-        body={result.disclosures.populationEstimateNotice}
+        body={copy.populationEstimateNotice}
       />
 
       {/* Explicit SYNTHETIC banner if user toggled developer synthetic sandbox */}
@@ -352,7 +352,7 @@ export function AssessmentOutcomeView({
                 {copy.modeledRiskBreakdown}
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-                {result.disclosures.causalAttributionNotice}
+                {copy.causalAttributionNotice}
               </p>
 
               {riskChartData.length === 0 ? (
@@ -377,7 +377,7 @@ export function AssessmentOutcomeView({
                         <XAxis type="number" domain={[0.5, 'auto']} tick={{ fontSize: 11 }} />
                         <YAxis dataKey="factor" type="category" width={120} tick={{ fontSize: 11 }} />
                         <Tooltip />
-                        <Bar dataKey="hazardRatio" name="Applied Hazard Ratio" fill="#2563eb" radius={[0, 4, 4, 0]} />
+                        <Bar dataKey="hazardRatio" name={copy.appliedHazardRatio} fill="#2563eb" radius={[0, 4, 4, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -440,10 +440,10 @@ export function AssessmentOutcomeView({
                     {copy.modelDatasetVersions}
                   </p>
                   <p className="font-mono-tabular">
-                    Model: {result.modelMetadata.modelId}@{result.modelMetadata.version}
+                    {copy.modelPrefix}: {result.modelMetadata.modelId}@{result.modelMetadata.version}
                   </p>
                   <p className="font-mono-tabular">
-                    Dataset: {result.datasetMetadata.datasetId}@{result.datasetMetadata.datasetVersion} ({result.datasetMetadata.sourceOrganization})
+                    {copy.datasetPrefix}: {result.datasetMetadata.datasetId}@{result.datasetMetadata.datasetVersion} ({result.datasetMetadata.sourceOrganization})
                   </p>
                   {result.datasetMetadata.sourceUrl && (
                     <p>
