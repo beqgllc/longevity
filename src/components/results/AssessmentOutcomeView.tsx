@@ -1,5 +1,6 @@
 import { ArrowLeft, ExternalLink, FileText, FlaskConical, ShieldAlert } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { usePreferences } from '../../context/PreferencesContext';
 import {
   Area,
   AreaChart,
@@ -25,6 +26,8 @@ import type {
 } from '../../lib/longevity/types';
 import { submitNormalizedAssessment } from '../../services/assessmentSubmissionService';
 import type { AppRoute } from '../../types/foundation';
+import { RESULTS_TRANSLATIONS } from '../../i18n/resultsTranslations';
+import { translateAnswerOption } from '../../i18n/answerOptionTranslations';
 import { PremiumExperiencePanel } from '../premium/PremiumExperiencePanel';
 import { WhatIfSimulatorPanel } from './WhatIfSimulatorPanel';
 
@@ -41,6 +44,9 @@ export function AssessmentOutcomeView({
   onEditAssessment,
   onNavigate,
 }: AssessmentOutcomeViewProps) {
+  const { preferences } = usePreferences();
+  const copy = RESULTS_TRANSLATIONS[preferences.language];
+
   // Production mode is strictly default. Synthetic mode is isolated for explicit developer inspection only.
   const [inspectionMode, setInspectionMode] =
     useState<EngineExecutionMode>(initialResult.executionMode);
@@ -84,19 +90,19 @@ export function AssessmentOutcomeView({
       {/* Header Controls */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <Eyebrow>Statistical Assessment Output</Eyebrow>
+          <Eyebrow>{copy.eyebrow}</Eyebrow>
           <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 text-balance">
-            Longevity Estimation Dashboard
+            {copy.dashboardTitle}
           </h1>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="secondary" onClick={onEditAssessment}>
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Edit Answers</span>
+            <span>{copy.editAnswers}</span>
           </Button>
           <Button variant="ghost" onClick={() => onNavigate('methodology')}>
-            Inspect Data & Models
+            {copy.inspectDataModels}
           </Button>
         </div>
       </div>
@@ -104,15 +110,15 @@ export function AssessmentOutcomeView({
       {/* Prominent non-prognosis scientific disclosure */}
       <DisclosureNotice
         tone="neutral"
-        title="Population-Based Statistical Estimate — Not an Individual Medical Prognosis"
-        body={result.disclosures.populationEstimateNotice}
+        title={copy.prognosisTitle}
+        body={copy.populationEstimateNotice}
       />
 
       {/* Explicit SYNTHETIC banner if user toggled developer synthetic sandbox */}
       {result.isSyntheticResult && (
         <DisclosureNotice
           tone="caution"
-          title="SYNTHETIC — DEVELOPMENT ONLY (NOT A PRODUCTION ESTIMATE)"
+          title={copy.syntheticTitle}
           body={
             result.syntheticWarningBanner ||
             'This demonstration uses a non-actuarial synthetic Gompertz test fixture. It has zero medical validity and is blocked from production longevity estimates.'
@@ -130,44 +136,44 @@ export function AssessmentOutcomeView({
             />
             <div className="space-y-2">
               <h2 className="font-display text-xl font-semibold text-slate-900 dark:text-slate-50">
-                Production Statistical Model Not Yet Attached ({result.status})
+                {copy.unavailableTitle} ({result.status})
               </h2>
               <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
                 {result.statusReason}
               </p>
               <p className="text-sm text-slate-600 dark:text-slate-400">
-                Left to Live refuses to invent hazard ratios or fabricate mortality rates. Until externally validated national life tables and multivariable survival coefficients are registered for production, no production lifespan number is generated.
+                {copy.unavailableIntegrity}
               </p>
             </div>
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5 dark:border-slate-800 dark:bg-[#161C28] space-y-3">
             <p className="text-xs font-medium text-slate-700 dark:text-slate-300">
-              Requested Population Stratum (Normalized Safely)
+              {copy.requestedPopulation}
             </p>
             <dl className="grid gap-3 sm:grid-cols-4 text-sm font-mono-tabular">
               <div>
-                <dt className="text-xs text-slate-500 dark:text-slate-400">Age</dt>
+                <dt className="text-xs text-slate-500 dark:text-slate-400">{copy.age}</dt>
                 <dd className="font-semibold text-slate-900 dark:text-slate-100">
-                  {result.requestedPopulation.ageYears ?? 'Missing'}
+                  {result.requestedPopulation.ageYears ?? copy.missing}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500 dark:text-slate-400">Sex at Birth</dt>
+                <dt className="text-xs text-slate-500 dark:text-slate-400">{copy.sexAtBirth}</dt>
                 <dd className="font-semibold text-slate-900 dark:text-slate-100">
-                  {result.requestedPopulation.sexAssignedAtBirth ?? 'Missing'}
+                  {translateAnswerOption(preferences.language, result.requestedPopulation.sexAssignedAtBirth ?? '', result.requestedPopulation.sexAssignedAtBirth ?? copy.missing)}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500 dark:text-slate-400">Country</dt>
+                <dt className="text-xs text-slate-500 dark:text-slate-400">{copy.country}</dt>
                 <dd className="font-semibold text-slate-900 dark:text-slate-100">
-                  {result.requestedPopulation.countryCode ?? 'Missing'}
+                  {result.requestedPopulation.countryCode ?? copy.missing}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500 dark:text-slate-400">Region</dt>
+                <dt className="text-xs text-slate-500 dark:text-slate-400">{copy.region}</dt>
                 <dd className="font-semibold text-slate-900 dark:text-slate-100">
-                  {result.requestedPopulation.region ?? 'National'}
+                  {result.requestedPopulation.region ?? copy.national}
                 </dd>
               </div>
             </dl>
@@ -176,14 +182,14 @@ export function AssessmentOutcomeView({
           {/* Isolated Development-Only Synthetic Sandbox Trigger */}
           <div className="border-t border-slate-200 pt-5 dark:border-slate-800 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-slate-500 dark:text-slate-400 max-w-xl">
-              Developers and auditors can inspect the survival curve visualizations, bootstrap uncertainty calculations, and What-If simulator using the explicitly marked synthetic mathematical fixture (supported for US Male/Female ages 18–95).
+              {copy.sandboxDescription}
             </p>
             <Button
               variant="secondary"
               onClick={() => setInspectionMode('development-synthetic')}
             >
               <FlaskConical className="h-4 w-4" aria-hidden="true" />
-              <span>Inspect Synthetic Math Sandbox</span>
+              <span>{copy.inspectSandbox}</span>
             </Button>
           </div>
         </Surface>
@@ -192,8 +198,8 @@ export function AssessmentOutcomeView({
           {isPeriodBaselineOnly && !result.isSyntheticResult && (
             <DisclosureNotice
               tone="neutral"
-              title="Official U.S. 2024 Period Life-Table Baseline Active (Age & Sex Only)"
-              body="This production estimate uses the official CDC/NCHS United States Life Tables, 2024 (NVSR Vol. 75, No. 5) with an unadjusted hazard ratio (HR = 1.00). Individual lifestyle, behavioral, and medical history responses are collected cleanly but do not adjust this baseline until an externally validated multivariable survival model is registered."
+              title={copy.baselineNoticeTitle}
+              body={copy.baselineNoticeBody}
             />
           )}
 
@@ -206,7 +212,7 @@ export function AssessmentOutcomeView({
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-blue-600 dark:border-slate-700 dark:bg-[#161C28] dark:text-slate-100 dark:hover:bg-slate-800"
               >
                 <FileText className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-                <span>Inspect CDC/NCHS 2024 Life Tables PDF (NVSR 75-05)</span>
+                <span>{copy.inspectLifeTables}</span>
                 <ExternalLink className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
               </a>
             )}
@@ -217,7 +223,7 @@ export function AssessmentOutcomeView({
                   variant="secondary"
                   onClick={() => setInspectionMode('production')}
                 >
-                  Return to Production Baseline
+                  {copy.returnBaseline}
                 </Button>
               ) : (
                 <Button
@@ -225,7 +231,7 @@ export function AssessmentOutcomeView({
                   onClick={() => setInspectionMode('development-synthetic')}
                 >
                   <FlaskConical className="h-4 w-4" aria-hidden="true" />
-                  <span>Inspect Synthetic Math Sandbox</span>
+                  <span>{copy.inspectSandbox}</span>
                 </Button>
               )}
             </div>
@@ -235,60 +241,60 @@ export function AssessmentOutcomeView({
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Surface className="p-5 space-y-1">
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                Estimated Remaining Lifespan
+                {copy.estimatedRemainingLifespan}
               </p>
               <p className="text-3xl font-bold font-mono-tabular text-slate-900 dark:text-slate-50">
                 {est.estimatedRemainingYears.toFixed(1)}{' '}
                 <span className="text-sm font-normal text-slate-500 dark:text-slate-400">
-                  yrs
+                  {copy.yearsShort}
                 </span>
               </p>
               <p className="text-xs text-slate-600 dark:text-slate-400">
-                Population baseline: {est.baselineRemainingYears.toFixed(1)} yrs
+                {copy.populationBaseline}: {est.baselineRemainingYears.toFixed(1)} {copy.yearsShort}
               </p>
             </Surface>
 
             <Surface className="p-5 space-y-1">
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                Expected Age (Statistical Mean)
+                {copy.expectedAgeMean}
               </p>
               <p className="text-3xl font-bold font-mono-tabular text-slate-900 dark:text-slate-50">
                 {est.expectedAgeAtDeath.toFixed(1)}{' '}
                 <span className="text-sm font-normal text-slate-500 dark:text-slate-400">
-                  yrs
+                  {copy.yearsShort}
                 </span>
               </p>
               <p className="text-xs text-slate-600 dark:text-slate-400">
-                Not a predicted calendar date
+                {copy.notCalendarDate}
               </p>
             </Surface>
 
             <Surface className="p-5 space-y-1">
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                90% Model Uncertainty Interval
+                {copy.uncertainty90}
               </p>
               <p className="text-2xl font-bold font-mono-tabular text-slate-900 dark:text-slate-50">
                 {est.uncertainty.remainingYearsInterval90.lower}–
                 {est.uncertainty.remainingYearsInterval90.upper}{' '}
                 <span className="text-sm font-normal text-slate-500 dark:text-slate-400">
-                  yrs
+                  {copy.yearsShort}
                 </span>
               </p>
               <p className="text-xs text-slate-600 dark:text-slate-400">
-                Individual IQR: {est.uncertainty.components.individualOutcomeInterquartileYears.p25RemainingYears}–
-                {est.uncertainty.components.individualOutcomeInterquartileYears.p75RemainingYears} yrs
+                {copy.individualIqr}: {est.uncertainty.components.individualOutcomeInterquartileYears.p25RemainingYears}–
+                {est.uncertainty.components.individualOutcomeInterquartileYears.p75RemainingYears} {copy.yearsShort}
               </p>
             </Surface>
 
             <Surface className="p-5 space-y-1">
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                Model-Data Suitability
+                {copy.suitability}
               </p>
               <p className="text-2xl font-bold capitalize text-slate-900 dark:text-slate-50">
-                {est.suitability.suitabilityLevel}
+                {copy.suitabilityLevels[est.suitability.suitabilityLevel]}
               </p>
               <p className="text-xs font-mono-tabular text-slate-600 dark:text-slate-400">
-                {est.suitability.answeredCount} / {est.suitability.totalPrimaryCount} questions answered
+                {copy.questionsAnswered(est.suitability.answeredCount, est.suitability.totalPrimaryCount)}
               </p>
             </Surface>
           </div>
@@ -297,12 +303,12 @@ export function AssessmentOutcomeView({
           <Surface className="p-5 sm:p-7 space-y-4">
             <div className="space-y-1">
               <h2 className="font-display text-lg sm:text-xl font-semibold text-slate-900 dark:text-slate-50">
-                Cumulative Survival Probability Curve S(t)
+                {copy.survivalCurveTitle}
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-300">
                 {isPeriodBaselineOnly
-                  ? 'Displays the unadjusted U.S. 2024 CDC/NCHS period survival curve S(t) from your current age (HR = 1.00).'
-                  : 'Compares your population mortality baseline against the multivariable adjusted survival curve from your current age.'}
+                  ? copy.baselineCurveDescription
+                  : copy.adjustedCurveDescription}
               </p>
             </div>
 
@@ -319,7 +325,7 @@ export function AssessmentOutcomeView({
                   <Area
                     type="monotone"
                     dataKey="baselinePct"
-                    name="Population Baseline (%)"
+                    name={copy.populationBaselineLegend}
                     stroke="#64748b"
                     fill="#94a3b8"
                     fillOpacity={0.12}
@@ -328,7 +334,7 @@ export function AssessmentOutcomeView({
                   <Area
                     type="monotone"
                     dataKey="modeledPct"
-                    name="Modeled Estimate (%)"
+                    name={copy.modeledEstimateLegend}
                     stroke="#2563eb"
                     fill="#3b82f6"
                     fillOpacity={0.18}
@@ -343,19 +349,19 @@ export function AssessmentOutcomeView({
           <div className="grid gap-6 lg:grid-cols-2">
             <Surface className="p-5 sm:p-7 space-y-4">
               <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-50">
-                Modeled Risk Factor Breakdown
+                {copy.modeledRiskBreakdown}
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-                {result.disclosures.causalAttributionNotice}
+                {copy.causalAttributionNotice}
               </p>
 
               {riskChartData.length === 0 ? (
                 <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-xs sm:text-sm text-slate-600 dark:border-slate-800 dark:bg-[#161C28] dark:text-slate-300 space-y-2">
                   <p className="font-semibold text-slate-900 dark:text-slate-100">
-                    Baseline Actuarial Model (Zero Lifestyle Hazard Weights Applied)
+                    {copy.baselineModelTitle}
                   </p>
                   <p className="leading-relaxed">
-                    Under <span className="font-mono-tabular">{result.modelMetadata?.modelId}</span>, every lifestyle and clinical predictor carries a neutral multiplier (<span className="font-mono-tabular">HR = 1.00</span>) because no peer-reviewed multivariable hazard model has been attached yet. Left to Live never fabricates mortality multipliers.
+                    {copy.baselineModelBody}
                   </p>
                 </div>
               ) : (
@@ -371,7 +377,7 @@ export function AssessmentOutcomeView({
                         <XAxis type="number" domain={[0.5, 'auto']} tick={{ fontSize: 11 }} />
                         <YAxis dataKey="factor" type="category" width={120} tick={{ fontSize: 11 }} />
                         <Tooltip />
-                        <Bar dataKey="hazardRatio" name="Applied Hazard Ratio" fill="#2563eb" radius={[0, 4, 4, 0]} />
+                        <Bar dataKey="hazardRatio" name={copy.appliedHazardRatio} fill="#2563eb" radius={[0, 4, 4, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -399,12 +405,12 @@ export function AssessmentOutcomeView({
 
             <Surface className="p-5 sm:p-7 space-y-5">
               <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-50">
-                Suitability, Missing Data & Methodology Details
+                {copy.suitabilityMethodology}
               </h2>
 
               <div className="space-y-2 text-sm">
                 <p className="font-medium text-slate-900 dark:text-slate-100">
-                  Effect of Missing or Undisclosed Information
+                  {copy.missingInformation}
                 </p>
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                   {est.suitability.explanation}
@@ -418,30 +424,30 @@ export function AssessmentOutcomeView({
 
               <div className="space-y-2 text-sm border-t border-slate-200 pt-4 dark:border-slate-800">
                 <p className="font-medium text-slate-900 dark:text-slate-100">
-                  Uncertainty Decomposition
+                  {copy.uncertaintyDecomposition}
                 </p>
                 <p className="text-xs text-slate-600 dark:text-slate-300">
                   {est.uncertainty.explanation}
                 </p>
                 <p className="text-xs font-mono-tabular text-slate-500 dark:text-slate-400">
-                  Parameter spread: ±{(est.uncertainty.components.modelParameterSpreadYears / 2).toFixed(2)} yrs · Mortality table spread: ±{(est.uncertainty.components.populationMortalitySpreadYears / 2).toFixed(2)} yrs
+                  {copy.parameterSpread}: ±{(est.uncertainty.components.modelParameterSpreadYears / 2).toFixed(2)} {copy.yearsShort} · {copy.mortalityTableSpread}: ±{(est.uncertainty.components.populationMortalitySpreadYears / 2).toFixed(2)} {copy.yearsShort}
                 </p>
               </div>
 
               {result.modelMetadata && result.datasetMetadata && (
                 <div className="space-y-2 text-xs border-t border-slate-200 pt-4 dark:border-slate-800 text-slate-600 dark:text-slate-400">
                   <p className="font-semibold text-slate-900 dark:text-slate-100">
-                    Model & Dataset Versions
+                    {copy.modelDatasetVersions}
                   </p>
                   <p className="font-mono-tabular">
-                    Model: {result.modelMetadata.modelId}@{result.modelMetadata.version}
+                    {copy.modelPrefix}: {result.modelMetadata.modelId}@{result.modelMetadata.version}
                   </p>
                   <p className="font-mono-tabular">
-                    Dataset: {result.datasetMetadata.datasetId}@{result.datasetMetadata.datasetVersion} ({result.datasetMetadata.sourceOrganization})
+                    {copy.datasetPrefix}: {result.datasetMetadata.datasetId}@{result.datasetMetadata.datasetVersion} ({result.datasetMetadata.sourceOrganization})
                   </p>
                   {result.datasetMetadata.sourceUrl && (
                     <p>
-                      Official Source:{' '}
+                      {copy.officialSource}:{' '}
                       <a
                         href={result.datasetMetadata.sourceUrl}
                         target="_blank"
