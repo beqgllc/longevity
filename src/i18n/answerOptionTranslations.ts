@@ -435,3 +435,13 @@ export function translateAnswerOption(
 ): string {
   return ANSWER_OPTION_TRANSLATIONS[language]?.[value] ?? fallbackLabel;
 }
+
+export function hasAnswerOptionTranslation(
+  language: SupportedLanguage,
+  value: string
+): boolean {
+  return Object.prototype.hasOwnProperty.call(
+    ANSWER_OPTION_TRANSLATIONS[language],
+    value
+  );
+}
