@@ -2,6 +2,11 @@ import type { SupportedLanguage } from '../types/foundation';
 
 export interface ResultsCopy {
   eyebrow: string;
+  populationEstimateNotice: string;
+  causalAttributionNotice: string;
+  modelPrefix: string;
+  datasetPrefix: string;
+  appliedHazardRatio: string;
   dashboardTitle: string;
   editAnswers: string;
   inspectDataModels: string;
@@ -52,6 +57,11 @@ export interface ResultsCopy {
 export const RESULTS_TRANSLATIONS: Record<SupportedLanguage, ResultsCopy> = {
   en: {
     eyebrow: 'Statistical Assessment Output',
+    populationEstimateNotice: 'This output is a population-level statistical expectation based on a period life table, not an individual medical prognosis or a guaranteed lifespan.',
+    causalAttributionNotice: 'Statistical associations do not establish individual causes or guarantees. No lifestyle or clinical adjustment is applied by the current baseline model.',
+    modelPrefix: 'Model',
+    datasetPrefix: 'Dataset',
+    appliedHazardRatio: 'Applied hazard ratio',
     dashboardTitle: 'Longevity Estimation Dashboard',
     editAnswers: 'Edit Answers',
     inspectDataModels: 'Inspect Data & Models',
@@ -100,6 +110,11 @@ export const RESULTS_TRANSLATIONS: Record<SupportedLanguage, ResultsCopy> = {
   },
   es: {
     eyebrow: 'Resultado de la evaluación estadística',
+    populationEstimateNotice: 'Este resultado es una expectativa estadística a nivel poblacional basada en una tabla de vida de período, no un pronóstico médico individual ni una duración de vida garantizada.',
+    causalAttributionNotice: 'Las asociaciones estadísticas no demuestran causas individuales ni garantías. El modelo de referencia actual no aplica ajustes por estilo de vida ni por factores clínicos.',
+    modelPrefix: 'Modelo',
+    datasetPrefix: 'Conjunto de datos',
+    appliedHazardRatio: 'Razón de riesgo aplicada',
     dashboardTitle: 'Panel de estimación de longevidad',
     editAnswers: 'Editar respuestas',
     inspectDataModels: 'Consultar datos y modelos',
@@ -148,6 +163,11 @@ export const RESULTS_TRANSLATIONS: Record<SupportedLanguage, ResultsCopy> = {
   },
   fr: {
     eyebrow: 'Résultat de l’évaluation statistique',
+    populationEstimateNotice: 'Ce résultat est une espérance statistique au niveau de la population fondée sur une table de mortalité de période, et non un pronostic médical individuel ni une durée de vie garantie.',
+    causalAttributionNotice: 'Les associations statistiques ne prouvent ni des causes individuelles ni des garanties. Le modèle de référence actuel n’applique aucun ajustement lié au mode de vie ou aux facteurs cliniques.',
+    modelPrefix: 'Modèle',
+    datasetPrefix: 'Jeu de données',
+    appliedHazardRatio: 'Rapport de risque appliqué',
     dashboardTitle: 'Tableau de bord de l’estimation de la longévité',
     editAnswers: 'Modifier les réponses',
     inspectDataModels: 'Consulter les données et les modèles',
@@ -196,6 +216,11 @@ export const RESULTS_TRANSLATIONS: Record<SupportedLanguage, ResultsCopy> = {
   },
   'zh-CN': {
     eyebrow: '统计评估结果',
+    populationEstimateNotice: '此结果是基于时期生命表的人群层面统计期望，并非个人医疗预后，也不保证个人寿命。',
+    causalAttributionNotice: '统计关联并不能证明个人因果关系或结果保证。当前基线模型不会应用生活方式或临床因素调整。',
+    modelPrefix: '模型',
+    datasetPrefix: '数据集',
+    appliedHazardRatio: '应用的风险比',
     dashboardTitle: '寿命估算仪表板',
     editAnswers: '修改答案',
     inspectDataModels: '查看数据与模型',
@@ -244,6 +269,11 @@ export const RESULTS_TRANSLATIONS: Record<SupportedLanguage, ResultsCopy> = {
   },
   ru: {
     eyebrow: 'Результат статистической оценки',
+    populationEstimateNotice: 'Этот результат представляет собой статистическое ожидание на уровне населения на основе периодной таблицы смертности, а не индивидуальный медицинский прогноз или гарантию продолжительности жизни.',
+    causalAttributionNotice: 'Статистические ассоциации не доказывают индивидуальную причинность и не дают гарантий. Текущая базовая модель не применяет поправки на образ жизни или клинические факторы.',
+    modelPrefix: 'Модель',
+    datasetPrefix: 'Набор данных',
+    appliedHazardRatio: 'Применённое отношение рисков',
     dashboardTitle: 'Панель оценки продолжительности жизни',
     editAnswers: 'Изменить ответы',
     inspectDataModels: 'Просмотреть данные и модели',
