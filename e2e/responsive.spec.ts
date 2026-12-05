@@ -10,7 +10,10 @@ const viewports = [
 
 for (const viewport of viewports) {
   test(`landing page is usable at ${viewport.name} dimensions`, async ({ browser }) => {
-    const context = await browser.newContext({ viewport });
+    const context = await browser.newContext({
+      viewport,
+      baseURL: 'http://127.0.0.1:4173',
+    });
     const page = await context.newPage();
     const pageErrors: string[] = [];
 
