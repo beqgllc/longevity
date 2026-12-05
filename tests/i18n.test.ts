@@ -3,7 +3,10 @@ import {
   CONDITIONAL_FOLLOW_UPS,
   PRIMARY_QUESTIONS,
 } from '../src/data/questionnaire';
-import { translateAnswerOption } from '../src/i18n/answerOptionTranslations';
+import {
+  hasAnswerOptionTranslation,
+  translateAnswerOption,
+} from '../src/i18n/answerOptionTranslations';
 import { RESULTS_TRANSLATIONS } from '../src/i18n/resultsTranslations';
 
 const nonEnglishLanguages = ['es', 'fr', 'zh-CN', 'ru'] as const;
@@ -28,9 +31,9 @@ describe('questionnaire and results localization', () => {
         );
 
         expect(
-          translated,
+          hasAnswerOptionTranslation(language, option.value),
           `Missing ${language} translation for option "${option.value}"`
-        ).not.toBe(option.label);
+        ).toBe(true);
         expect(translated.trim().length).toBeGreaterThan(0);
       }
     }
