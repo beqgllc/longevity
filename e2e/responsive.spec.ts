@@ -30,11 +30,26 @@ for (const viewport of viewports) {
     const dimensions = await page.evaluate(() => ({
       viewportWidth: window.innerWidth,
       documentWidth: document.documentElement.scrollWidth,
+      overflowingElements: Array.from(document.body.querySelectorAll<HTMLElement>('*'))
+        .map((element) => {
+          const rect = element.getBoundingClientRect();
+          return {
+            tag: element.tagName,
+            className: typeof element.className === 'string' ? element.className : '',
+            text: element.innerText?.trim().slice(0, 80) ?? '',
+            left: Math.round(rect.left),
+            right: Math.round(rect.right),
+            width: Math.round(rect.width),
+          };
+        })
+        .filter((element) => element.width > 0 && (element.left < -1 || element.right > window.innerWidth + 1))
+        .slice(0, 12),
     }));
 
-    expect(dimensions.documentWidth).toBeLessThanOrEqual(
-      dimensions.viewportWidth
-    );
+    expect(
+      dimensions.documentWidth,
+      JSON.stringify(dimensions.overflowingElements)
+    ).toBeLessThanOrEqual(dimensions.viewportWidth);
     expect(pageErrors).toEqual([]);
 
     await context.close();
@@ -46,7 +61,7 @@ test('primary assessment call to action opens the questionnaire', async ({ page 
   await page.getByRole('button', { name: /start assessment/i }).first().click();
 
   await expect(page).toHaveURL(/\/assessment$/);
-  await expect(page.locator('h1').first()).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2 }).first()).toContainText('How old are you?');
 });
 
 test('PWA manifest and declared application icon are served', async ({ page, request }) => {
