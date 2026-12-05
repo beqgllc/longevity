@@ -87,23 +87,27 @@ export function QuestionStepView({
 
   return (
     <div className="space-y-6">
-      <div className="space-y-2">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div className="space-y-2.5">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[#626964] dark:text-[#98A19B]">
+          <span className="font-mono-tabular font-semibold text-[#1B4D3E] dark:text-[#58B894]">
+            {String(question.number).padStart(2, '0')}
+          </span>
+          <span aria-hidden="true">·</span>
           <span>{categoryLabel}</span>
           <span aria-hidden="true">·</span>
           <span>{question.optional ? ui.optionalLabel : ui.requiredLabel}</span>
         </div>
 
-        <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-50 text-balance">
+        <h2 className="font-display text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-[#1A1D1B] dark:text-[#F3F1EB] leading-snug text-balance">
           {localizedTitle}
         </h2>
 
-        <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
+        <p className="text-sm sm:text-base leading-relaxed text-[#464C48] dark:text-[#C9CEC8]">
           {question.supportingExplanation.description}
         </p>
 
         {question.supportingExplanation.additionalClarification && (
-          <ul className="mt-2 list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+          <ul className="mt-2 list-disc pl-5 space-y-1 text-xs sm:text-sm text-[#626964] dark:text-[#98A19B]">
             {question.supportingExplanation.additionalClarification.map((line) => (
               <li key={line}>{line}</li>
             ))}
@@ -117,7 +121,7 @@ export function QuestionStepView({
           type="button"
           onClick={() => setWhyExpanded((prev) => !prev)}
           aria-expanded={whyExpanded}
-          className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-medium text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-600 rounded"
+          className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-[#1B4D3E] hover:text-[#143B2F] dark:text-[#58B894] dark:hover:text-[#6EC7A5] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1B4D3E] dark:focus-visible:outline-[#58B894] rounded"
         >
           <span>{ui.whyItMatters}</span>
           {whyExpanded ? (
@@ -128,7 +132,7 @@ export function QuestionStepView({
         </button>
 
         {whyExpanded && (
-          <div className="mt-2 rounded-lg border border-slate-200 bg-slate-50 p-3.5 text-xs sm:text-sm leading-relaxed text-slate-700 dark:border-slate-800 dark:bg-[#161C28] dark:text-slate-300">
+          <div className="mt-2 rounded-xl border border-[#E4DDD0] bg-[#FAF7F2] p-4 text-xs sm:text-sm leading-relaxed text-[#464C48] dark:border-[#28332E] dark:bg-[#1B221F] dark:text-[#C9CEC8]">
             {question.supportingExplanation.whyItMatters}
           </div>
         )}
@@ -140,7 +144,7 @@ export function QuestionStepView({
           <div className="space-y-2">
             <label
               htmlFor={`input-${question.id}`}
-              className="block text-sm font-medium text-slate-800 dark:text-slate-200"
+              className="block text-sm font-medium text-[#1A1D1B] dark:text-[#F3F1EB]"
             >
               Age in completed years
             </label>
@@ -159,10 +163,10 @@ export function QuestionStepView({
               aria-invalid={Boolean(validationError)}
               aria-describedby={validationError ? errorId : undefined}
               placeholder="e.g. 42"
-              className="min-h-[48px] w-full max-w-xs rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-base font-mono-tabular text-slate-900 focus-visible:outline-2 focus-visible:outline-blue-600 dark:border-slate-700 dark:bg-[#161C28] dark:text-slate-100"
+              className="min-h-[48px] w-full max-w-xs rounded-xl border border-[#D5CCBC] bg-white px-4 py-2.5 text-base font-mono-tabular text-[#1A1D1B] focus-visible:outline-2 focus-visible:outline-[#1B4D3E] dark:border-[#394840] dark:bg-[#1B221F] dark:text-[#F3F1EB] dark:focus-visible:outline-[#58B894]"
             />
             {question.validation.helperConstraintText && (
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[#626964] dark:text-[#98A19B]">
                 {question.validation.helperConstraintText}
               </p>
             )}
@@ -177,19 +181,31 @@ export function QuestionStepView({
               return (
                 <label
                   key={opt.value}
-                  className={`flex min-h-[48px] items-center gap-3 rounded-xl border px-4 py-3 text-sm sm:text-base transition-colors cursor-pointer ${
+                  className={`flex min-h-[50px] items-center gap-3.5 rounded-xl border px-4 py-3 text-sm sm:text-base transition-all duration-150 cursor-pointer ${
                     selected
-                      ? 'border-blue-600 bg-blue-50/80 text-slate-950 font-medium dark:border-blue-400 dark:bg-blue-950/35 dark:text-white'
-                      : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50 dark:border-slate-800 dark:bg-[#10141D] dark:text-slate-200 dark:hover:bg-slate-800/50'
+                      ? 'border-[#1B4D3E] bg-[#E9F2EE]/80 text-[#1A1D1B] font-medium dark:border-[#58B894] dark:bg-[#192923] dark:text-[#F3F1EB]'
+                      : 'border-[#E4DDD0] bg-white text-[#1A1D1B] hover:border-[#BEB3A0] hover:bg-[#FAF7F2] dark:border-[#28332E] dark:bg-[#141917] dark:text-[#C9CEC8] dark:hover:border-[#394840] dark:hover:bg-[#1B221F]'
                   }`}
                 >
+                  <span
+                    aria-hidden="true"
+                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                      selected
+                        ? 'border-[#1B4D3E] bg-[#1B4D3E] dark:border-[#58B894] dark:bg-[#58B894]'
+                        : 'border-[#BEB3A0] bg-white dark:border-[#394840] dark:bg-[#1B221F]'
+                    }`}
+                  >
+                    {selected && (
+                      <span className="h-2 w-2 rounded-full bg-white dark:bg-[#0A1410]" />
+                    )}
+                  </span>
                   <input
                     type="radio"
                     name={question.id}
                     value={opt.value}
                     checked={selected}
                     onChange={() => onChangeAnswer(opt.value)}
-                    className="h-4 w-4 shrink-0 accent-blue-600"
+                    className="sr-only"
                   />
                   <span>{translateAnswerOption(lang, opt.value, opt.label)}</span>
                 </label>
@@ -207,17 +223,17 @@ export function QuestionStepView({
               return (
                 <label
                   key={opt.value}
-                  className={`flex min-h-[48px] items-center gap-3 rounded-xl border px-4 py-3 text-sm sm:text-base transition-colors cursor-pointer ${
+                  className={`flex min-h-[50px] items-center gap-3.5 rounded-xl border px-4 py-3 text-sm sm:text-base transition-all duration-150 cursor-pointer ${
                     checked
-                      ? 'border-blue-600 bg-blue-50/80 text-slate-950 font-medium dark:border-blue-400 dark:bg-blue-950/35 dark:text-white'
-                      : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50 dark:border-slate-800 dark:bg-[#10141D] dark:text-slate-200 dark:hover:bg-slate-800/50'
+                      ? 'border-[#1B4D3E] bg-[#E9F2EE]/80 text-[#1A1D1B] font-medium dark:border-[#58B894] dark:bg-[#192923] dark:text-[#F3F1EB]'
+                      : 'border-[#E4DDD0] bg-white text-[#1A1D1B] hover:border-[#BEB3A0] hover:bg-[#FAF7F2] dark:border-[#28332E] dark:bg-[#141917] dark:text-[#C9CEC8] dark:hover:border-[#394840] dark:hover:bg-[#1B221F]'
                   }`}
                 >
                   <span
-                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border ${
+                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
                       checked
-                        ? 'border-blue-600 bg-blue-600 text-white dark:border-blue-400 dark:bg-blue-500'
-                        : 'border-slate-400 bg-white dark:border-slate-600 dark:bg-[#161C28]'
+                        ? 'border-[#1B4D3E] bg-[#1B4D3E] text-white dark:border-[#58B894] dark:bg-[#58B894] dark:text-[#0A1410]'
+                        : 'border-[#BEB3A0] bg-white dark:border-[#394840] dark:bg-[#1B221F]'
                     }`}
                   >
                     {checked && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -254,7 +270,7 @@ export function QuestionStepView({
                 {ui.searchCountryPlaceholder}
               </label>
               <Search
-                className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-slate-400"
+                className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-[#626964] dark:text-[#98A19B]"
                 aria-hidden="true"
               />
               <input
@@ -263,14 +279,14 @@ export function QuestionStepView({
                 value={countrySearch}
                 onChange={(e) => setCountrySearch(e.target.value)}
                 placeholder={ui.searchCountryPlaceholder}
-                className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white pl-10 pr-4 py-2 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-blue-600 dark:border-slate-700 dark:bg-[#161C28] dark:text-slate-100"
+                className="min-h-[44px] w-full rounded-xl border border-[#D5CCBC] bg-white pl-10 pr-4 py-2 text-sm text-[#1A1D1B] focus-visible:outline-2 focus-visible:outline-[#1B4D3E] dark:border-[#394840] dark:bg-[#1B221F] dark:text-[#F3F1EB] dark:focus-visible:outline-[#58B894]"
               />
             </div>
 
             <div
               role="listbox"
               aria-label="Country of residence"
-              className="max-h-56 overflow-y-auto rounded-xl border border-slate-200 bg-white divide-y divide-slate-100 dark:border-slate-800 dark:bg-[#10141D] dark:divide-slate-800"
+              className="max-h-56 overflow-y-auto rounded-xl border border-[#E4DDD0] bg-white divide-y divide-[#EFE9DE] dark:border-[#28332E] dark:bg-[#141917] dark:divide-[#232D28]"
             >
               {filteredCountries.map((country) => {
                 const isSelected = countryValue?.countryCode === country.code;
@@ -289,12 +305,12 @@ export function QuestionStepView({
                     }
                     className={`flex min-h-[44px] w-full items-center justify-between px-4 py-2.5 text-left text-sm transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-blue-50 font-medium text-blue-900 dark:bg-blue-950/40 dark:text-blue-200'
-                        : 'text-slate-800 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800/50'
+                        ? 'bg-[#E9F2EE] font-medium text-[#1B4D3E] dark:bg-[#192923] dark:text-[#58B894]'
+                        : 'text-[#1A1D1B] hover:bg-[#FAF7F2] dark:text-[#C9CEC8] dark:hover:bg-[#1B221F]'
                     }`}
                   >
                     <span>{country.name}</span>
-                    <span className="font-mono-tabular text-xs text-slate-500 dark:text-slate-400">
+                    <span className="font-mono-tabular text-xs text-[#626964] dark:text-[#98A19B]">
                       {country.code}
                     </span>
                   </button>
@@ -306,7 +322,7 @@ export function QuestionStepView({
               <div className="space-y-1.5">
                 <label
                   htmlFor="region-input"
-                  className="block text-sm font-medium text-slate-800 dark:text-slate-200"
+                  className="block text-sm font-medium text-[#1A1D1B] dark:text-[#F3F1EB]"
                 >
                   {selectedCountryMeta.subnationalLabel || ui.regionOptionalLabel}
                 </label>
@@ -322,7 +338,7 @@ export function QuestionStepView({
                     })
                   }
                   placeholder="Optional"
-                  className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-blue-600 dark:border-slate-700 dark:bg-[#161C28] dark:text-slate-100"
+                  className="min-h-[44px] w-full rounded-xl border border-[#D5CCBC] bg-white px-3.5 py-2 text-sm text-[#1A1D1B] focus-visible:outline-2 focus-visible:outline-[#1B4D3E] dark:border-[#394840] dark:bg-[#1B221F] dark:text-[#F3F1EB] dark:focus-visible:outline-[#58B894]"
                 />
               </div>
             )}
@@ -334,7 +350,7 @@ export function QuestionStepView({
             <div className="space-y-1.5">
               <label
                 htmlFor={`text-${question.id}`}
-                className="block text-sm font-medium text-slate-800 dark:text-slate-200"
+                className="block text-sm font-medium text-[#1A1D1B] dark:text-[#F3F1EB]"
               >
                 ZIP / postal code
               </label>
@@ -351,11 +367,11 @@ export function QuestionStepView({
                   })
                 }
                 placeholder="Optional"
-                className="min-h-[44px] w-full max-w-xs rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-mono-tabular text-slate-900 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-blue-600 dark:border-slate-700 dark:bg-[#161C28] dark:text-slate-100"
+                className="min-h-[44px] w-full max-w-xs rounded-xl border border-[#D5CCBC] bg-white px-4 py-2 text-sm font-mono-tabular text-[#1A1D1B] disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-[#1B4D3E] dark:border-[#394840] dark:bg-[#1B221F] dark:text-[#F3F1EB] dark:focus-visible:outline-[#58B894]"
               />
             </div>
 
-            <label className="inline-flex min-h-[44px] items-center gap-2.5 text-sm text-slate-700 dark:text-slate-300 cursor-pointer">
+            <label className="inline-flex min-h-[44px] items-center gap-2.5 text-sm text-[#464C48] dark:text-[#C9CEC8] cursor-pointer">
               <input
                 type="checkbox"
                 checked={Boolean(postalValue.preferNotToDisclose)}
@@ -365,7 +381,7 @@ export function QuestionStepView({
                     preferNotToDisclose: e.target.checked,
                   })
                 }
-                className="h-4 w-4 accent-blue-600"
+                className="h-4 w-4 accent-[#1B4D3E] dark:accent-[#58B894]"
               />
               <span>{ui.preferNotToDisclose}</span>
             </label>
@@ -374,7 +390,7 @@ export function QuestionStepView({
 
         {question.inputType === 'measurement' && (
           <div className="space-y-4">
-            <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-1 dark:border-slate-800 dark:bg-[#161C28]">
+            <div className="inline-flex rounded-xl border border-[#E4DDD0] bg-[#F2EDE4] p-1 dark:border-[#28332E] dark:bg-[#1B221F]">
               <button
                 type="button"
                 onClick={() =>
@@ -384,11 +400,11 @@ export function QuestionStepView({
                     preferNotToDisclose: false,
                   })
                 }
-                className={`min-h-[40px] rounded-md px-3 py-1.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+                className={`min-h-[40px] rounded-lg px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                   measurementValue.unitSystem === 'metric' &&
                   !measurementValue.preferNotToDisclose
-                    ? 'bg-white text-slate-950 shadow-xs dark:bg-[#10141D] dark:text-white'
-                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                    ? 'bg-white text-[#1A1D1B] shadow-xs dark:bg-[#141917] dark:text-[#F3F1EB]'
+                    : 'text-[#464C48] hover:text-[#1A1D1B] dark:text-[#98A19B] dark:hover:text-[#F3F1EB]'
                 }`}
               >
                 {ui.metricLabel}
@@ -402,11 +418,11 @@ export function QuestionStepView({
                     preferNotToDisclose: false,
                   })
                 }
-                className={`min-h-[40px] rounded-md px-3 py-1.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+                className={`min-h-[40px] rounded-lg px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                   measurementValue.unitSystem === 'imperial' &&
                   !measurementValue.preferNotToDisclose
-                    ? 'bg-white text-slate-950 shadow-xs dark:bg-[#10141D] dark:text-white'
-                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                    ? 'bg-white text-[#1A1D1B] shadow-xs dark:bg-[#141917] dark:text-[#F3F1EB]'
+                    : 'text-[#464C48] hover:text-[#1A1D1B] dark:text-[#98A19B] dark:hover:text-[#F3F1EB]'
                 }`}
               >
                 {ui.imperialLabel}
@@ -420,7 +436,7 @@ export function QuestionStepView({
                     <div className="space-y-1.5">
                       <label
                         htmlFor="height-cm"
-                        className="block text-sm font-medium text-slate-800 dark:text-slate-200"
+                        className="block text-sm font-medium text-[#1A1D1B] dark:text-[#F3F1EB]"
                       >
                         Height (cm)
                       </label>
@@ -438,13 +454,13 @@ export function QuestionStepView({
                           })
                         }
                         placeholder="e.g. 172"
-                        className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-mono-tabular text-slate-900 dark:border-slate-700 dark:bg-[#161C28] dark:text-slate-100"
+                        className="min-h-[44px] w-full rounded-xl border border-[#D5CCBC] bg-white px-3.5 py-2 text-sm font-mono-tabular text-[#1A1D1B] dark:border-[#394840] dark:bg-[#1B221F] dark:text-[#F3F1EB]"
                       />
                     </div>
                     <div className="space-y-1.5">
                       <label
                         htmlFor="weight-kg"
-                        className="block text-sm font-medium text-slate-800 dark:text-slate-200"
+                        className="block text-sm font-medium text-[#1A1D1B] dark:text-[#F3F1EB]"
                       >
                         Weight (kg)
                       </label>
@@ -462,7 +478,7 @@ export function QuestionStepView({
                           })
                         }
                         placeholder="e.g. 70"
-                        className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-mono-tabular text-slate-900 dark:border-slate-700 dark:bg-[#161C28] dark:text-slate-100"
+                        className="min-h-[44px] w-full rounded-xl border border-[#D5CCBC] bg-white px-3.5 py-2 text-sm font-mono-tabular text-[#1A1D1B] dark:border-[#394840] dark:bg-[#1B221F] dark:text-[#F3F1EB]"
                       />
                     </div>
                   </div>
@@ -471,7 +487,7 @@ export function QuestionStepView({
                     <div className="space-y-1.5">
                       <label
                         htmlFor="height-ft"
-                        className="block text-sm font-medium text-slate-800 dark:text-slate-200"
+                        className="block text-sm font-medium text-[#1A1D1B] dark:text-[#F3F1EB]"
                       >
                         Feet
                       </label>
@@ -489,13 +505,13 @@ export function QuestionStepView({
                           })
                         }
                         placeholder="5"
-                        className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-mono-tabular text-slate-900 dark:border-slate-700 dark:bg-[#161C28] dark:text-slate-100"
+                        className="min-h-[44px] w-full rounded-xl border border-[#D5CCBC] bg-white px-3.5 py-2 text-sm font-mono-tabular text-[#1A1D1B] dark:border-[#394840] dark:bg-[#1B221F] dark:text-[#F3F1EB]"
                       />
                     </div>
                     <div className="space-y-1.5">
                       <label
                         htmlFor="height-in"
-                        className="block text-sm font-medium text-slate-800 dark:text-slate-200"
+                        className="block text-sm font-medium text-[#1A1D1B] dark:text-[#F3F1EB]"
                       >
                         Inches
                       </label>
@@ -513,13 +529,13 @@ export function QuestionStepView({
                           })
                         }
                         placeholder="8"
-                        className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-mono-tabular text-slate-900 dark:border-slate-700 dark:bg-[#161C28] dark:text-slate-100"
+                        className="min-h-[44px] w-full rounded-xl border border-[#D5CCBC] bg-white px-3.5 py-2 text-sm font-mono-tabular text-[#1A1D1B] dark:border-[#394840] dark:bg-[#1B221F] dark:text-[#F3F1EB]"
                       />
                     </div>
                     <div className="space-y-1.5">
                       <label
                         htmlFor="weight-lbs"
-                        className="block text-sm font-medium text-slate-800 dark:text-slate-200"
+                        className="block text-sm font-medium text-[#1A1D1B] dark:text-[#F3F1EB]"
                       >
                         Weight (lbs)
                       </label>
@@ -537,7 +553,7 @@ export function QuestionStepView({
                           })
                         }
                         placeholder="154"
-                        className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-mono-tabular text-slate-900 dark:border-slate-700 dark:bg-[#161C28] dark:text-slate-100"
+                        className="min-h-[44px] w-full rounded-xl border border-[#D5CCBC] bg-white px-3.5 py-2 text-sm font-mono-tabular text-[#1A1D1B] dark:border-[#394840] dark:bg-[#1B221F] dark:text-[#F3F1EB]"
                       />
                     </div>
                   </div>
@@ -545,7 +561,7 @@ export function QuestionStepView({
               </>
             )}
 
-            <label className="inline-flex min-h-[44px] items-center gap-2.5 text-sm text-slate-700 dark:text-slate-300 cursor-pointer">
+            <label className="inline-flex min-h-[44px] items-center gap-2.5 text-sm text-[#464C48] dark:text-[#C9CEC8] cursor-pointer">
               <input
                 type="checkbox"
                 checked={Boolean(measurementValue.preferNotToDisclose)}
@@ -555,7 +571,7 @@ export function QuestionStepView({
                     preferNotToDisclose: e.target.checked,
                   })
                 }
-                className="h-4 w-4 accent-blue-600"
+                className="h-4 w-4 accent-[#1B4D3E] dark:accent-[#58B894]"
               />
               <span>{ui.preferNotToDisclose}</span>
             </label>
@@ -567,7 +583,7 @@ export function QuestionStepView({
         <p
           id={errorId}
           role="alert"
-          className="text-sm font-medium text-rose-700 dark:text-rose-400"
+          className="text-sm font-medium text-[#9F2D2D] dark:text-[#F28B82]"
         >
           {validationError}
         </p>

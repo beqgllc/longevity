@@ -1,184 +1,95 @@
 import { ArrowLeft, ArrowRight, ListChecks, RotateCcw } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { usePreferences } from '../../context/PreferencesContext';
-import {
-  PRIMARY_QUESTIONS,
-  type RawQuestionValue,
-} from '../../data/questionnaire';
+import type { RawQuestionValue } from '../../data/questionnaire';
 import { Button, Container, Surface } from '../../design-system/primitives';
 import {
   QUESTION_TITLES_BY_LANG,
   QUESTION_UI_TRANSLATIONS,
 } from '../../i18n/questionnaireTranslations';
-import {
-  normalizeQuestionnaireSubmission,
-  submitNormalizedAssessment,
-  type AssessmentSubmissionOutput,
-} from '../../services/assessmentSubmissionService';
-import {
-  clearQuestionnaireDraft,
-  loadQuestionnaireDraft,
-  saveQuestionnaireDraft,
-  type QuestionnaireDraftState,
-} from '../../services/questionnaireStorage';
-import {
-  isQuestionnaireComplete,
-  validatePrimaryQuestionAnswer,
-} from '../../services/questionnaireValidation';
+import { AssessmentEngine } from '../../services/AssessmentEngine';
+import type { AssessmentSubmissionOutput } from '../../services/assessmentSubmissionService';
 import { QuestionStepView } from './QuestionStepView';
 
 interface QuestionnaireContainerProps {
   onComplete: (output: AssessmentSubmissionOutput) => void;
+  engine?: AssessmentEngine;
+  hideInlineProgress?: boolean;
 }
 
-export function QuestionnaireContainer({ onComplete }: QuestionnaireContainerProps) {
+export function QuestionnaireContainer({
+  onComplete,
+  engine: externalEngine,
+  hideInlineProgress = false,
+}: QuestionnaireContainerProps) {
   const { preferences } = usePreferences();
   const ui = QUESTION_UI_TRANSLATIONS[preferences.language];
   const reduceMotion = preferences.motion === 'reduce';
 
-  const [draft, setDraft] = useState<QuestionnaireDraftState>(loadQuestionnaireDraft);
-  const [direction, setDirection] = useState<1 | -1>(1);
-  const [validationError, setValidationError] = useState<string | null>(null);
+  const [fallbackEngine] = useState(
+    () =>
+      externalEngine ??
+      new AssessmentEngine({
+        locale: preferences.language,
+        executionMode: 'production',
+        persistDraft: true,
+      })
+  );
+  const engine = externalEngine ?? fallbackEngine;
+
+  const engineState = useSyncExternalStore(
+    useCallback((listener: () => void) => engine.subscribe(listener), [engine]),
+    () => engine.getState(),
+    () => engine.getState()
+  );
+
   const [showReviewPanel, setShowReviewPanel] = useState(false);
 
-  const currentQuestion = PRIMARY_QUESTIONS[draft.currentStepIndex];
-  const totalQuestions = PRIMARY_QUESTIONS.length; // Always strictly 25
-
   useEffect(() => {
-    saveQuestionnaireDraft(draft);
-  }, [draft]);
+    engine.setLocale(preferences.language);
+  }, [engine, preferences.language]);
+
+  const currentQuestion = engine.questions[engineState.currentStepIndex];
+  const totalQuestions = engine.totalQuestions; // Always strictly 25
 
   const handleChangeAnswer = useCallback(
     (value: RawQuestionValue) => {
-      setValidationError(null);
-      setDraft((prev) => {
-        const nextSkipped = { ...prev.skippedQuestions };
-        delete nextSkipped[currentQuestion.id];
-        return {
-          ...prev,
-          answers: {
-            ...prev.answers,
-            [currentQuestion.id]: value,
-          },
-          skippedQuestions: nextSkipped,
-        };
-      });
+      engine.setCurrentAnswer(value);
     },
-    [currentQuestion.id]
+    [engine]
   );
 
   const handleChangeFollowUp = useCallback(
     (fieldId: string, value: RawQuestionValue) => {
-      setDraft((prev) => ({
-        ...prev,
-        followUpAnswers: {
-          ...prev.followUpAnswers,
-          [fieldId]: value,
-        },
-      }));
+      engine.setFollowUpAnswer(fieldId, value);
     },
-    []
+    [engine]
   );
 
   const goPrevious = useCallback(() => {
-    setValidationError(null);
-    if (draft.currentStepIndex > 0) {
-      setDirection(-1);
-      setDraft((prev) => ({
-        ...prev,
-        currentStepIndex: prev.currentStepIndex - 1,
-      }));
-    }
-  }, [draft.currentStepIndex]);
-
-  const submitAssessment = useCallback(
-    (
-      answersToSubmit = draft.answers,
-      skippedToSubmit = draft.skippedQuestions
-    ) => {
-      const completionCheck = isQuestionnaireComplete(answersToSubmit, skippedToSubmit);
-      if (!completionCheck.complete) {
-        setDirection(completionCheck.firstIncompleteIndex < draft.currentStepIndex ? -1 : 1);
-        setDraft((prev) => ({
-          ...prev,
-          currentStepIndex: completionCheck.firstIncompleteIndex,
-        }));
-        setValidationError('Please complete this required question before viewing results.');
-        return;
-      }
-
-      const normalized = normalizeQuestionnaireSubmission({
-        answers: answersToSubmit,
-        skippedQuestions: skippedToSubmit,
-        followUpAnswers: draft.followUpAnswers,
-        locale: preferences.language,
-      });
-
-      const submissionOutput = submitNormalizedAssessment(normalized, 'production');
-      onComplete(submissionOutput);
-    },
-    [draft, onComplete, preferences.language]
-  );
+    engine.goPrevious();
+  }, [engine]);
 
   const goNext = useCallback(() => {
-    const rawVal = draft.answers[currentQuestion.id] ?? null;
-    const isSkipped = Boolean(draft.skippedQuestions[currentQuestion.id]);
-    const check = validatePrimaryQuestionAnswer(currentQuestion, rawVal, isSkipped);
-
-    if (!check.valid) {
-      setValidationError(check.errorMessage);
-      return;
+    const result = engine.goNext();
+    if (result.completed) {
+      onComplete(result.submission);
     }
-
-    setValidationError(null);
-    if (draft.currentStepIndex < totalQuestions - 1) {
-      setDirection(1);
-      setDraft((prev) => ({
-        ...prev,
-        currentStepIndex: prev.currentStepIndex + 1,
-      }));
-    } else {
-      submitAssessment();
-    }
-  }, [currentQuestion, draft, submitAssessment, totalQuestions]);
+  }, [engine, onComplete]);
 
   const handleSkipOptional = useCallback(() => {
-    if (!currentQuestion.optional) return;
-    setValidationError(null);
-
-    const nextSkipped = {
-      ...draft.skippedQuestions,
-      [currentQuestion.id]: true,
-    };
-
-    if (draft.currentStepIndex < totalQuestions - 1) {
-      setDirection(1);
-      setDraft((prev) => ({
-        ...prev,
-        skippedQuestions: nextSkipped,
-        currentStepIndex: prev.currentStepIndex + 1,
-      }));
-    } else {
-      setDraft((prev) => ({ ...prev, skippedQuestions: nextSkipped }));
-      submitAssessment(draft.answers, nextSkipped);
+    const result = engine.skipCurrentOptional();
+    if (result?.completed) {
+      onComplete(result.submission);
     }
-  }, [currentQuestion, draft, submitAssessment, totalQuestions]);
+  }, [engine, onComplete]);
 
-  const handleResetDraft = () => {
-    clearQuestionnaireDraft();
-    setValidationError(null);
-    setDirection(-1);
-    setDraft({
-      currentStepIndex: 0,
-      answers: {},
-      skippedQuestions: {},
-      followUpAnswers: {},
-      updatedAtIso: new Date().toISOString(),
-    });
-  };
+  const handleResetDraft = useCallback(() => {
+    engine.reset();
+  }, [engine]);
 
-  // Keyboard navigation (Alt + Left/Right or ArrowLeft/ArrowRight when not focused inside text/number inputs)
+  // Keyboard navigation (Alt + Left/Right or Enter when not focused inside inputs)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -203,29 +114,42 @@ export function QuestionnaireContainer({ onComplete }: QuestionnaireContainerPro
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [goNext, goPrevious]);
 
-  const progressPct = Math.round(((draft.currentStepIndex + 1) / totalQuestions) * 100);
+  const progressPct = engine.getProgressPercentage();
+  const direction = engineState.direction;
+  const draft = engineState;
+  const validationError = engineState.validationError;
 
   return (
-    <Container narrow className="py-8 sm:py-12">
-      {/* Screen-reader live region announcing step progress */}
-      <div className="sr-only" aria-live="polite">
-        {ui.questionOfTotal(currentQuestion.number, totalQuestions)}
-      </div>
+    <Container
+      narrow
+      className={hideInlineProgress ? 'pt-3 pb-12 sm:pb-16' : 'py-8 sm:py-12'}
+    >
+      {!hideInlineProgress && (
+        <div className="sr-only" aria-live="polite">
+          {ui.questionOfTotal(currentQuestion.number, totalQuestions)}
+        </div>
+      )}
 
-      {/* Top progress header */}
-      <div className="mb-6 space-y-3">
+      {/* Top controls & optional inline progress bar */}
+      <div className="mb-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 font-mono-tabular">
-            <span>{ui.questionOfTotal(currentQuestion.number, totalQuestions)}</span>
-            <span aria-hidden="true">·</span>
-            <span>{progressPct}%</span>
-          </div>
+          {hideInlineProgress ? (
+            <p className="text-xs text-[#626964] dark:text-[#98A19B]">
+              {ui.anonymousNotice}
+            </p>
+          ) : (
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-[#464C48] dark:text-[#C9CEC8] font-mono-tabular">
+              <span>{ui.questionOfTotal(currentQuestion.number, totalQuestions)}</span>
+              <span aria-hidden="true">·</span>
+              <span>{progressPct}%</span>
+            </div>
+          )}
 
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setShowReviewPanel((prev) => !prev)}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3 text-xs font-medium text-[#464C48] hover:bg-[#F2EDE4] hover:text-[#1A1D1B] dark:text-[#C9CEC8] dark:hover:bg-[#1B221F] cursor-pointer"
             >
               <ListChecks className="h-4 w-4" aria-hidden="true" />
               <span>{ui.reviewAnswers}</span>
@@ -234,7 +158,7 @@ export function QuestionnaireContainer({ onComplete }: QuestionnaireContainerPro
             <button
               type="button"
               onClick={handleResetDraft}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3 text-xs font-medium text-[#464C48] hover:bg-[#F2EDE4] hover:text-[#1A1D1B] dark:text-[#C9CEC8] dark:hover:bg-[#1B221F] cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{ui.clearDraft}</span>
@@ -242,39 +166,45 @@ export function QuestionnaireContainer({ onComplete }: QuestionnaireContainerPro
           </div>
         </div>
 
-        <div
-          role="progressbar"
-          aria-valuenow={currentQuestion.number}
-          aria-valuemin={1}
-          aria-valuemax={totalQuestions}
-          className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"
-        >
-          <div
-            className="h-full bg-blue-600 transition-[width] duration-200 dark:bg-blue-500"
-            style={{ width: `${progressPct}%` }}
-          />
-        </div>
+        {!hideInlineProgress && (
+          <>
+            <div
+              role="progressbar"
+              aria-valuenow={currentQuestion.number}
+              aria-valuemin={1}
+              aria-valuemax={totalQuestions}
+              className="h-1.5 w-full overflow-hidden rounded-full bg-[#E4DDD0] dark:bg-[#232D28]"
+            >
+              <div
+                className="h-full bg-[#1B4D3E] transition-[width] duration-200 dark:bg-[#58B894]"
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
 
-        <p className="text-xs text-slate-500 dark:text-slate-400">{ui.anonymousNotice}</p>
+            <p className="text-xs text-[#626964] dark:text-[#98A19B]">
+              {ui.anonymousNotice}
+            </p>
+          </>
+        )}
       </div>
 
       {/* Review & Jump Panel */}
       {showReviewPanel && (
         <Surface muted className="mb-6 p-4 sm:p-5">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <h3 className="text-sm font-semibold text-[#1A1D1B] dark:text-[#F3F1EB]">
               {ui.reviewAnswers}
             </h3>
             <button
               type="button"
               onClick={() => setShowReviewPanel(false)}
-              className="text-xs font-medium text-blue-700 dark:text-blue-400 cursor-pointer"
+              className="min-h-[36px] px-2 text-xs font-semibold text-[#1B4D3E] dark:text-[#58B894] cursor-pointer"
             >
               Close
             </button>
           </div>
           <div className="grid gap-1.5 max-h-64 overflow-y-auto pr-1">
-            {PRIMARY_QUESTIONS.map((q, idx) => {
+            {engine.questions.map((q, idx) => {
               const hasAnswer =
                 draft.answers[q.id] !== undefined && draft.answers[q.id] !== null;
               const isSkipped = Boolean(draft.skippedQuestions[q.id]);
@@ -286,15 +216,13 @@ export function QuestionnaireContainer({ onComplete }: QuestionnaireContainerPro
                   key={q.id}
                   type="button"
                   onClick={() => {
-                    setDirection(idx < draft.currentStepIndex ? -1 : 1);
-                    setValidationError(null);
-                    setDraft((prev) => ({ ...prev, currentStepIndex: idx }));
+                    engine.goToStep(idx);
                     setShowReviewPanel(false);
                   }}
-                  className={`flex min-h-[44px] items-center justify-between gap-3 rounded-lg border px-3 py-2 text-left text-xs transition-colors cursor-pointer ${
+                  className={`flex min-h-[44px] items-center justify-between gap-3 rounded-xl border px-3 py-2 text-left text-xs transition-colors cursor-pointer ${
                     idx === draft.currentStepIndex
-                      ? 'border-blue-600 bg-blue-50 text-slate-950 dark:border-blue-400 dark:bg-blue-950/40 dark:text-white'
-                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-[#10141D] dark:text-slate-300'
+                      ? 'border-[#1B4D3E] bg-[#E9F2EE] text-[#1A1D1B] dark:border-[#58B894] dark:bg-[#192923] dark:text-[#F3F1EB]'
+                      : 'border-[#E4DDD0] bg-white text-[#464C48] hover:bg-[#FAF7F2] dark:border-[#28332E] dark:bg-[#141917] dark:text-[#C9CEC8]'
                   }`}
                 >
                   <span className="truncate">
@@ -303,7 +231,7 @@ export function QuestionnaireContainer({ onComplete }: QuestionnaireContainerPro
                     </span>
                     {title}
                   </span>
-                  <span className="shrink-0 text-[11px] text-slate-500 dark:text-slate-400">
+                  <span className="shrink-0 text-[11px] font-mono-tabular text-[#626964] dark:text-[#98A19B]">
                     {isSkipped ? 'Skipped' : hasAnswer ? 'Answered' : 'Unanswered'}
                   </span>
                 </button>
@@ -314,16 +242,16 @@ export function QuestionnaireContainer({ onComplete }: QuestionnaireContainerPro
       )}
 
       {/* Single-Question Horizontal Carousel Card */}
-      <Surface className="overflow-hidden p-5 sm:p-8">
+      <Surface className="overflow-hidden p-6 sm:p-9">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={currentQuestion.id}
             initial={
-              reduceMotion ? { opacity: 0 } : { opacity: 0, x: direction * 28 }
+              reduceMotion ? { opacity: 0 } : { opacity: 0, x: direction * 24 }
             }
             animate={{ opacity: 1, x: 0 }}
             exit={
-              reduceMotion ? { opacity: 0 } : { opacity: 0, x: direction * -28 }
+              reduceMotion ? { opacity: 0 } : { opacity: 0, x: direction * -24 }
             }
             transition={{ duration: reduceMotion ? 0.05 : 0.18, ease: [0.16, 1, 0.3, 1] }}
           >
@@ -340,7 +268,7 @@ export function QuestionnaireContainer({ onComplete }: QuestionnaireContainerPro
         </AnimatePresence>
 
         {/* Navigation Footer */}
-        <div className="mt-8 border-t border-slate-200 pt-6 dark:border-slate-800 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 border-t border-[#E4DDD0] pt-6 dark:border-[#28332E] flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <Button
               variant="secondary"

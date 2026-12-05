@@ -273,3 +273,81 @@ export const QUESTION_TITLES_BY_LANG: Partial<
     q25_environmental_hazards: 'Насколько вы подвержены воздействию экологических или производственных факторов риска?',
   },
 };
+
+export const PROGRESS_INDICATOR_TRANSLATIONS: Record<
+  SupportedLanguage,
+  {
+    progressBarLabel: string;
+    answeredLabel: string;
+    skippedLabel: string;
+    remainingLabel: string;
+    domainShortLabels: Record<QuestionCategoryId, string>;
+  }
+> = {
+  en: {
+    progressBarLabel: '25-question assessment progress',
+    answeredLabel: 'answered',
+    skippedLabel: 'skipped',
+    remainingLabel: 'remaining',
+    domainShortLabels: {
+      personal_demographic: 'Demographics',
+      medical_history: 'Health',
+      lifestyle_behavioral: 'Lifestyle',
+      physical_sleep_psychological: 'Physical',
+      socioeconomic_environmental: 'Context',
+    },
+  },
+  es: {
+    progressBarLabel: 'Progreso de evaluación de 25 preguntas',
+    answeredLabel: 'respondidas',
+    skippedLabel: 'omitidas',
+    remainingLabel: 'restantes',
+    domainShortLabels: {
+      personal_demographic: 'Demografía',
+      medical_history: 'Salud',
+      lifestyle_behavioral: 'Hábitos',
+      physical_sleep_psychological: 'Físico',
+      socioeconomic_environmental: 'Entorno',
+    },
+  },
+  fr: {
+    progressBarLabel: 'Progression du questionnaire en 25 questions',
+    answeredLabel: 'répondues',
+    skippedLabel: 'ignorées',
+    remainingLabel: 'restantes',
+    domainShortLabels: {
+      personal_demographic: 'Profil',
+      medical_history: 'Santé',
+      lifestyle_behavioral: 'Habitudes',
+      physical_sleep_psychological: 'Physique',
+      socioeconomic_environmental: 'Contexte',
+    },
+  },
+  'zh-CN': {
+    progressBarLabel: '25 题评估进度',
+    answeredLabel: '已回答',
+    skippedLabel: '已跳过',
+    remainingLabel: '未作答',
+    domainShortLabels: {
+      personal_demographic: '基本信息',
+      medical_history: '健康史',
+      lifestyle_behavioral: '生活习惯',
+      physical_sleep_psychological: '体能睡眠',
+      socioeconomic_environmental: '社会环境',
+    },
+  },
+  ru: {
+    progressBarLabel: 'Прогресс оценки из 25 вопросов',
+    answeredLabel: 'отвечено',
+    skippedLabel: 'пропущено',
+    remainingLabel: 'осталось',
+    domainShortLabels: {
+      personal_demographic: 'Данные',
+      medical_history: 'Здоровье',
+      lifestyle_behavioral: 'Привычки',
+      physical_sleep_psychological: 'Сон и тело',
+      socioeconomic_environmental: 'Среда',
+    },
+  },
+};
+

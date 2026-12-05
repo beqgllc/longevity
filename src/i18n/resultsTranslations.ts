@@ -52,6 +52,56 @@ export interface ResultsCopy {
   mortalityTableSpread: string;
   modelDatasetVersions: string;
   officialSource: string;
+  uncertaintyIntervalLegend: string;
+  chartModeSurvival: string;
+  chartModeMortality: string;
+  mortalityCurveTitle: string;
+  mortalityCurveDescription: string;
+  baselineMortalityLegend: string;
+  modeledMortalityLegend: string;
+  ageLabel: string;
+  yearsFromBaselineLabel: string;
+  meanAgeMarkerLabel: (age: number) => string;
+  expectedAgeIntervalLabel: string;
+  differenceFromBaseline: (delta: number, unit: string) => string;
+  noDifferenceBaseline: string;
+  riskDirections: {
+    'elevated-risk': string;
+    protective: string;
+    reference: string;
+    undisclosed: string;
+  };
+  modifiableLabel: string;
+  recordedProfileTitle: string;
+  recordedProfileSubtitle: string;
+  emptyStateTitle: string;
+  emptyStateBody: (answered: number, total: number) => string;
+  resumeAssessmentCta: string;
+  downloadCsv: string;
+  downloadPdf: string;
+  exportReadyNotice: (filename: string) => string;
+  compareScenariosHeading: string;
+  compareScenariosSubtitle: string;
+  scenarioPresetsLabel: string;
+  presetSmokeFree: string;
+  presetActive150: string;
+  presetWholeFoodsSleep: string;
+  presetOptimalCombined: string;
+  customScenarioTitle: string;
+  scenarioNameLabel: string;
+  scenarioNamePlaceholder: string;
+  addScenarioCta: string;
+  clearScenariosCta: string;
+  maxScenariosNote: string;
+  comparisonTableScenario: string;
+  comparisonTableRemaining: string;
+  comparisonTableDelta: string;
+  comparisonTableExpectedAge: string;
+  comparisonTableInterval: string;
+  currentEstimateRow: string;
+  toggleScenarioVisibility: string;
+  removeScenario: string;
+  baselineOverlayHint: string;
 }
 
 export const RESULTS_TRANSLATIONS: Record<SupportedLanguage, ResultsCopy> = {
@@ -107,6 +157,56 @@ export const RESULTS_TRANSLATIONS: Record<SupportedLanguage, ResultsCopy> = {
     mortalityTableSpread: 'Mortality-table spread',
     modelDatasetVersions: 'Model & Dataset Versions',
     officialSource: 'Official Source',
+    uncertaintyIntervalLegend: '90% Uncertainty Interval',
+    chartModeSurvival: 'Survival Probability S(t)',
+    chartModeMortality: 'Annual Mortality Rate q(x)',
+    mortalityCurveTitle: 'Annual Mortality Probability Curve q(x)',
+    mortalityCurveDescription: 'Compares age-specific population baseline mortality probability with your modeled estimate and 90% statistical uncertainty interval.',
+    baselineMortalityLegend: 'Population Baseline q(x) (%)',
+    modeledMortalityLegend: 'Modeled Estimate q(x) (%)',
+    ageLabel: 'Age',
+    yearsFromBaselineLabel: 'Years from current age',
+    meanAgeMarkerLabel: (age) => `Mean ${age.toFixed(1)} yrs`,
+    expectedAgeIntervalLabel: 'Expected age 90% interval',
+    differenceFromBaseline: (delta, unit) => `${delta >= 0 ? '+' : ''}${delta.toFixed(1)} ${unit} vs. baseline`,
+    noDifferenceBaseline: 'Matches population baseline (HR = 1.00)',
+    riskDirections: {
+      'elevated-risk': 'Elevated association',
+      protective: 'Lower risk association',
+      reference: 'Reference category',
+      undisclosed: 'Undisclosed / neutral',
+    },
+    modifiableLabel: 'Modifiable factor',
+    recordedProfileTitle: 'Recorded Modifiable Profile (Unweighted in Baseline)',
+    recordedProfileSubtitle: 'These responses are stored in your local assessment for review and optional What-If exploration, while remaining unweighted (HR = 1.00) in the period life table.',
+    emptyStateTitle: 'Complete the 25-Question Assessment to View Results',
+    emptyStateBody: (answered, total) => `You have completed ${answered} of ${total} questions so far. Finish the remaining steps so AssessmentEngine can compute your population baseline, uncertainty interval, and risk breakdown.`,
+    resumeAssessmentCta: 'Continue Assessment',
+    downloadCsv: 'Download CSV',
+    downloadPdf: 'Download PDF',
+    exportReadyNotice: (filename) => `Downloaded structured report: ${filename}`,
+    compareScenariosHeading: 'Compare Multiple What-If Scenarios on Chart',
+    compareScenariosSubtitle: 'Overlay up to 4 counterfactual lifestyle scenarios directly on the curve above using distinct line styles and colors.',
+    scenarioPresetsLabel: 'Quick comparison presets',
+    presetSmokeFree: 'Never smoked',
+    presetActive150: '150–299 min/wk activity',
+    presetWholeFoodsSleep: 'Whole foods + 7–9h sleep',
+    presetOptimalCombined: 'Combined low-risk habits',
+    customScenarioTitle: 'Add custom scenario overlay',
+    scenarioNameLabel: 'Scenario label',
+    scenarioNamePlaceholder: 'e.g., Quit smoking + 300+ min activity',
+    addScenarioCta: 'Overlay on Chart',
+    clearScenariosCta: 'Clear Overlays',
+    maxScenariosNote: 'Maximum 4 simultaneous overlay scenarios reached.',
+    comparisonTableScenario: 'Scenario',
+    comparisonTableRemaining: 'Remaining',
+    comparisonTableDelta: 'Δ vs. Current',
+    comparisonTableExpectedAge: 'Expected Age',
+    comparisonTableInterval: '90% Interval',
+    currentEstimateRow: 'Your Current Estimate',
+    toggleScenarioVisibility: 'Show or hide on chart',
+    removeScenario: 'Remove scenario',
+    baselineOverlayHint: 'Production baseline uses HR = 1.00 for lifestyle inputs, so overlaid curves match the baseline until synthetic sandbox or a validated multivariable model is selected.',
   },
   es: {
     eyebrow: 'Resultado de la evaluación estadística',
@@ -160,6 +260,56 @@ export const RESULTS_TRANSLATIONS: Record<SupportedLanguage, ResultsCopy> = {
     mortalityTableSpread: 'Variación de la tabla de mortalidad',
     modelDatasetVersions: 'Versiones del modelo y del conjunto de datos',
     officialSource: 'Fuente oficial',
+    uncertaintyIntervalLegend: 'Intervalo de incertidumbre del 90 %',
+    chartModeSurvival: 'Probabilidad de supervivencia S(t)',
+    chartModeMortality: 'Mortalidad anual q(x)',
+    mortalityCurveTitle: 'Curva de probabilidad de mortalidad anual q(x)',
+    mortalityCurveDescription: 'Compara la probabilidad de mortalidad poblacional base por edad con su estimación modelada y su intervalo de incertidumbre estadística del 90 %.',
+    baselineMortalityLegend: 'Línea base poblacional q(x) (%)',
+    modeledMortalityLegend: 'Estimación del modelo q(x) (%)',
+    ageLabel: 'Edad',
+    yearsFromBaselineLabel: 'Años desde la edad actual',
+    meanAgeMarkerLabel: (age) => `Media ${age.toFixed(1)} años`,
+    expectedAgeIntervalLabel: 'Intervalo del 90 % para edad esperada',
+    differenceFromBaseline: (delta, unit) => `${delta >= 0 ? '+' : ''}${delta.toFixed(1)} ${unit} frente a la línea base`,
+    noDifferenceBaseline: 'Coincide con la línea base poblacional (HR = 1,00)',
+    riskDirections: {
+      'elevated-risk': 'Asociación elevada',
+      protective: 'Asociación protectora',
+      reference: 'Categoría de referencia',
+      undisclosed: 'No divulgado / neutro',
+    },
+    modifiableLabel: 'Factor modificable',
+    recordedProfileTitle: 'Perfil modificable registrado (sin ponderación en la línea base)',
+    recordedProfileSubtitle: 'Estas respuestas se conservan en su evaluación local para revisión y simulación hipotética opcional, pero permanecen sin ponderar (HR = 1,00) en la tabla de vida de período.',
+    emptyStateTitle: 'Complete la evaluación de 25 preguntas para ver sus resultados',
+    emptyStateBody: (answered, total) => `Ha completado ${answered} de ${total} preguntas hasta ahora. Termine los pasos restantes para que AssessmentEngine calcule su línea base poblacional, intervalo de incertidumbre y desglose de riesgos.`,
+    resumeAssessmentCta: 'Continuar evaluación',
+    downloadCsv: 'Descargar CSV',
+    downloadPdf: 'Descargar PDF',
+    exportReadyNotice: (filename) => `Informe estructurado descargado: ${filename}`,
+    compareScenariosHeading: 'Comparar múltiples escenarios hipotéticos en el gráfico',
+    compareScenariosSubtitle: 'Superponga hasta 4 escenarios de estilo de vida directamente en el gráfico superior con líneas de colores y trazos diferenciados.',
+    scenarioPresetsLabel: 'Escenarios rápidos',
+    presetSmokeFree: 'Sin tabaco',
+    presetActive150: '150–299 min/sem de actividad',
+    presetWholeFoodsSleep: 'Alimentación integral + 7–9 h de sueño',
+    presetOptimalCombined: 'Hábitos saludables combinados',
+    customScenarioTitle: 'Agregar escenario personalizado',
+    scenarioNameLabel: 'Nombre del escenario',
+    scenarioNamePlaceholder: 'Ej., Dejar de fumar + 300+ min',
+    addScenarioCta: 'Superponer en gráfico',
+    clearScenariosCta: 'Limpiar superposiciones',
+    maxScenariosNote: 'Se alcanzó el máximo de 4 escenarios simultáneos.',
+    comparisonTableScenario: 'Escenario',
+    comparisonTableRemaining: 'Restante',
+    comparisonTableDelta: 'Δ frente actual',
+    comparisonTableExpectedAge: 'Edad esperada',
+    comparisonTableInterval: 'Intervalo 90 %',
+    currentEstimateRow: 'Su estimación actual',
+    toggleScenarioVisibility: 'Mostrar u ocultar en el gráfico',
+    removeScenario: 'Eliminar escenario',
+    baselineOverlayHint: 'La línea base de producción aplica HR = 1,00 a los hábitos, por lo que las curvas superpuestas coinciden hasta activar el entorno sintético o un modelo multivariable validado.',
   },
   fr: {
     eyebrow: 'Résultat de l’évaluation statistique',
@@ -213,6 +363,56 @@ export const RESULTS_TRANSLATIONS: Record<SupportedLanguage, ResultsCopy> = {
     mortalityTableSpread: 'Dispersion de la table de mortalité',
     modelDatasetVersions: 'Versions du modèle et du jeu de données',
     officialSource: 'Source officielle',
+    uncertaintyIntervalLegend: 'Intervalle d’incertitude à 90 %',
+    chartModeSurvival: 'Probabilité de survie S(t)',
+    chartModeMortality: 'Mortalité annuelle q(x)',
+    mortalityCurveTitle: 'Courbe de probabilité de mortalité annuelle q(x)',
+    mortalityCurveDescription: 'Compare la probabilité de mortalité de référence de la population selon l’âge avec votre estimation modélisée et l’intervalle d’incertitude statistique à 90 %.',
+    baselineMortalityLegend: 'Référence populationnelle q(x) (%)',
+    modeledMortalityLegend: 'Estimation modélisée q(x) (%)',
+    ageLabel: 'Âge',
+    yearsFromBaselineLabel: 'Années depuis l’âge actuel',
+    meanAgeMarkerLabel: (age) => `Moyenne ${age.toFixed(1)} ans`,
+    expectedAgeIntervalLabel: 'Intervalle à 90 % pour l’âge attendu',
+    differenceFromBaseline: (delta, unit) => `${delta >= 0 ? '+' : ''}${delta.toFixed(1)} ${unit} par rapport à la référence`,
+    noDifferenceBaseline: 'Identique à la référence populationnelle (HR = 1,00)',
+    riskDirections: {
+      'elevated-risk': 'Association élevée',
+      protective: 'Association protectrice',
+      reference: 'Catégorie de référence',
+      undisclosed: 'Non divulgué / neutre',
+    },
+    modifiableLabel: 'Facteur modifiable',
+    recordedProfileTitle: 'Profil modifiable enregistré (non pondéré dans la référence)',
+    recordedProfileSubtitle: 'Ces réponses sont conservées dans votre évaluation locale pour consultation et simulation hypothétique facultative, tout en restant non pondérées (HR = 1,00) dans la table de mortalité.',
+    emptyStateTitle: 'Complétez le questionnaire de 25 questions pour voir vos résultats',
+    emptyStateBody: (answered, total) => `Vous avez complété ${answered} sur ${total} questions jusqu’ici. Terminez les étapes restantes afin que AssessmentEngine calcule votre référence populationnelle, l’intervalle d’incertitude et la répartition des risques.`,
+    resumeAssessmentCta: 'Poursuivre l’évaluation',
+    downloadCsv: 'Télécharger CSV',
+    downloadPdf: 'Télécharger PDF',
+    exportReadyNotice: (filename) => `Rapport structuré téléchargé : ${filename}`,
+    compareScenariosHeading: 'Comparer plusieurs scénarios hypothétiques sur le graphique',
+    compareScenariosSubtitle: 'Superposez jusqu’à 4 scénarios de mode de vie directement sur la courbe ci-dessus avec des couleurs et tracés distincts.',
+    scenarioPresetsLabel: 'Préréglages rapides',
+    presetSmokeFree: 'Non-fumeur',
+    presetActive150: '150–299 min/sem d’activité',
+    presetWholeFoodsSleep: 'Aliments complets + 7–9 h de sommeil',
+    presetOptimalCombined: 'Habitudes combinées favorables',
+    customScenarioTitle: 'Ajouter un scénario personnalisé',
+    scenarioNameLabel: 'Nom du scénario',
+    scenarioNamePlaceholder: 'Ex. : Arrêt du tabac + 300+ min',
+    addScenarioCta: 'Superposer au graphique',
+    clearScenariosCta: 'Effacer les courbes',
+    maxScenariosNote: 'Maximum de 4 scénarios simultanés atteint.',
+    comparisonTableScenario: 'Scénario',
+    comparisonTableRemaining: 'Restant',
+    comparisonTableDelta: 'Δ vs actuel',
+    comparisonTableExpectedAge: 'Âge attendu',
+    comparisonTableInterval: 'Intervalle 90 %',
+    currentEstimateRow: 'Votre estimation actuelle',
+    toggleScenarioVisibility: 'Afficher ou masquer sur le graphique',
+    removeScenario: 'Supprimer le scénario',
+    baselineOverlayHint: 'La référence de production applique HR = 1,00 aux facteurs de mode de vie ; les courbes restent superposées tant qu’un modèle multivariable validé ou le bac à sable synthétique n’est pas activé.',
   },
   'zh-CN': {
     eyebrow: '统计评估结果',
@@ -266,6 +466,56 @@ export const RESULTS_TRANSLATIONS: Record<SupportedLanguage, ResultsCopy> = {
     mortalityTableSpread: '死亡率表波动范围',
     modelDatasetVersions: '模型与数据集版本',
     officialSource: '官方来源',
+    uncertaintyIntervalLegend: '90% 统计不确定性区间',
+    chartModeSurvival: '生存概率 S(t)',
+    chartModeMortality: '年死亡率 q(x)',
+    mortalityCurveTitle: '分年龄年死亡概率曲线 q(x)',
+    mortalityCurveDescription: '将按年龄划分的人群死亡率基线与您的模型估算及 90% 统计不确定性区间进行对比。',
+    baselineMortalityLegend: '人群基线 q(x)（%）',
+    modeledMortalityLegend: '模型估算 q(x)（%）',
+    ageLabel: '年龄',
+    yearsFromBaselineLabel: '距当前年龄年数',
+    meanAgeMarkerLabel: (age) => `均值 ${age.toFixed(1)} 岁`,
+    expectedAgeIntervalLabel: '预期年龄 90% 区间',
+    differenceFromBaseline: (delta, unit) => `较基线 ${delta >= 0 ? '+' : ''}${delta.toFixed(1)} ${unit}`,
+    noDifferenceBaseline: '与人群基线一致（HR = 1.00）',
+    riskDirections: {
+      'elevated-risk': '风险升高关联',
+      protective: '保护性关联',
+      reference: '参考基准组',
+      undisclosed: '未披露 / 中性',
+    },
+    modifiableLabel: '可调整因素',
+    recordedProfileTitle: '已记录的可调整特征（基线模型未加权）',
+    recordedProfileSubtitle: '这些回答保存在您的本地评估中，便于查看与假设模拟，但在时期生命表基线模型中保持未加权（HR = 1.00）。',
+    emptyStateTitle: '完成 25 个评估问题即可查看结果',
+    emptyStateBody: (answered, total) => `您已完成 ${answered} / ${total} 个问题。请完成剩余步骤，以便 AssessmentEngine 计算人群基线、不确定性区间与风险分解。`,
+    resumeAssessmentCta: '继续评估',
+    downloadCsv: '下载 CSV',
+    downloadPdf: '下载 PDF',
+    exportReadyNotice: (filename) => `已下载结构化报告：${filename}`,
+    compareScenariosHeading: '在图表中叠加对比多个假设情景',
+    compareScenariosSubtitle: '使用不同颜色与线型，将最多 4 个假设生活方式情景直接叠加到上方曲线上进行对比。',
+    scenarioPresetsLabel: '快速预设情景',
+    presetSmokeFree: '从不吸烟',
+    presetActive150: '每周运动 150–299 分钟',
+    presetWholeFoodsSleep: '全食物饮食 + 睡眠 7–9 小时',
+    presetOptimalCombined: '综合低风险习惯',
+    customScenarioTitle: '添加自定义对比情景',
+    scenarioNameLabel: '情景名称',
+    scenarioNamePlaceholder: '例如：戒烟 + 每周 300+ 分钟运动',
+    addScenarioCta: '叠加到图表',
+    clearScenariosCta: '清除叠加曲线',
+    maxScenariosNote: '最多可同时叠加 4 个对比情景。',
+    comparisonTableScenario: '情景',
+    comparisonTableRemaining: '剩余寿命',
+    comparisonTableDelta: '较当前变化',
+    comparisonTableExpectedAge: '预期年龄',
+    comparisonTableInterval: '90% 区间',
+    currentEstimateRow: '当前估算结果',
+    toggleScenarioVisibility: '在图表中显示或隐藏',
+    removeScenario: '移除情景',
+    baselineOverlayHint: '生产基线对生活方式输入保持 HR = 1.00，因此叠加曲线会与基线重合，直到启用合成演示模型或经过验证的多变量模型。',
   },
   ru: {
     eyebrow: 'Результат статистической оценки',
@@ -319,5 +569,55 @@ export const RESULTS_TRANSLATIONS: Record<SupportedLanguage, ResultsCopy> = {
     mortalityTableSpread: 'Разброс таблицы смертности',
     modelDatasetVersions: 'Версии модели и набора данных',
     officialSource: 'Официальный источник',
+    uncertaintyIntervalLegend: '90%-й интервал неопределённости',
+    chartModeSurvival: 'Вероятность выживания S(t)',
+    chartModeMortality: 'Годовая смертность q(x)',
+    mortalityCurveTitle: 'Кривая годовой вероятности смертности q(x)',
+    mortalityCurveDescription: 'Сравнивает возрастную базовую вероятность смертности населения с вашей модельной оценкой и 90%-м статистическим интервалом неопределённости.',
+    baselineMortalityLegend: 'Популяционная база q(x) (%)',
+    modeledMortalityLegend: 'Модельная оценка q(x) (%)',
+    ageLabel: 'Возраст',
+    yearsFromBaselineLabel: 'Лет от текущего возраста',
+    meanAgeMarkerLabel: (age) => `Среднее ${age.toFixed(1)} лет`,
+    expectedAgeIntervalLabel: '90%-й интервал ожидаемого возраста',
+    differenceFromBaseline: (delta, unit) => `${delta >= 0 ? '+' : ''}${delta.toFixed(1)} ${unit} к базовой оценке`,
+    noDifferenceBaseline: 'Соответствует базовому уровню населения (HR = 1,00)',
+    riskDirections: {
+      'elevated-risk': 'Повышенная ассоциация',
+      protective: 'Сниженный риск (ассоциация)',
+      reference: 'Эталонная категория',
+      undisclosed: 'Не указано / нейтрально',
+    },
+    modifiableLabel: 'Управляемый фактор',
+    recordedProfileTitle: 'Зафиксированный профиль управляемых факторов (без веса в базовой модели)',
+    recordedProfileSubtitle: 'Эти ответы сохранены в вашей локальной оценке для просмотра и моделирования сценариев, оставаясь невзвешенными (HR = 1,00) в базовой таблице смертности.',
+    emptyStateTitle: 'Завершите опрос из 25 вопросов, чтобы увидеть результаты',
+    emptyStateBody: (answered, total) => `Вы ответили на ${answered} из ${total} вопросов. Завершите оставшиеся шаги, чтобы AssessmentEngine рассчитал базовый показатель населения, интервал неопределённости и разбивку рисков.`,
+    resumeAssessmentCta: 'Продолжить оценку',
+    downloadCsv: 'Скачать CSV',
+    downloadPdf: 'Скачать PDF',
+    exportReadyNotice: (filename) => `Структурированный отчёт скачан: ${filename}`,
+    compareScenariosHeading: 'Сравнение нескольких сценариев на графике',
+    compareScenariosSubtitle: 'Наложите до 4 гипотетических сценариев образа жизни на график выше с помощью линий разного цвета и стиля.',
+    scenarioPresetsLabel: 'Быстрые сценарии',
+    presetSmokeFree: 'Без курения',
+    presetActive150: 'Активность 150–299 мин/нед',
+    presetWholeFoodsSleep: 'Цельные продукты + сон 7–9 ч',
+    presetOptimalCombined: 'Комплекс благоприятных привычек',
+    customScenarioTitle: 'Добавить свой сценарий',
+    scenarioNameLabel: 'Название сценария',
+    scenarioNamePlaceholder: 'Например: Отказ от курения + 300+ мин',
+    addScenarioCta: 'Наложить на график',
+    clearScenariosCta: 'Очистить сценарии',
+    maxScenariosNote: 'Достигнут лимит в 4 одновременных сценария.',
+    comparisonTableScenario: 'Сценарий',
+    comparisonTableRemaining: 'Остаток',
+    comparisonTableDelta: 'Δ к текущей',
+    comparisonTableExpectedAge: 'Ожид. возраст',
+    comparisonTableInterval: '90%-й интервал',
+    currentEstimateRow: 'Ваша текущая оценка',
+    toggleScenarioVisibility: 'Показать или скрыть на графике',
+    removeScenario: 'Удалить сценарий',
+    baselineOverlayHint: 'Производственная базовая модель применяет HR = 1,00 к факторам образа жизни, поэтому кривые совпадают до переключения на синтетический тестовый режим или валидированную многомерную модель.',
   },
 };

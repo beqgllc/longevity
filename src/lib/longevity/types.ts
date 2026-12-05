@@ -155,6 +155,14 @@ export interface SurvivalCurvePoint {
   baselineCumulativeSurvival: number;
 }
 
+export interface SurvivalCurveUncertaintyPoint {
+  age: number;
+  lowerSurvival: number;
+  upperSurvival: number;
+  lowerQx: number;
+  upperQx: number;
+}
+
 export interface UncertaintyBreakdown {
   method: 'seeded-parametric-bootstrap';
   bootstrapIterations: number;
@@ -166,6 +174,7 @@ export interface UncertaintyBreakdown {
     lower: number;
     upper: number;
   };
+  survivalCurveInterval90?: SurvivalCurveUncertaintyPoint[];
   /** Distinguishes sources of uncertainty explicitly */
   components: {
     modelParameterSpreadYears: number;

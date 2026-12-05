@@ -54,10 +54,10 @@ export function Surface({
 }) {
   return (
     <div
-      className={`rounded-xl border border-slate-200 dark:border-slate-800 ${
+      className={`rounded-2xl border border-[#E4DDD0] shadow-[0_1px_2px_rgba(26,29,27,0.03)] dark:border-[#28332E] dark:shadow-none ${
         muted
-          ? 'bg-slate-50 dark:bg-[#10141D]'
-          : 'bg-white dark:bg-[#10141D]'
+          ? 'bg-[#F2EDE4]/75 dark:bg-[#1B221F]'
+          : 'bg-white dark:bg-[#141917]'
       } ${className}`}
     >
       {children}
@@ -68,7 +68,7 @@ export function Surface({
 export function Divider({ className = '' }: { className?: string }) {
   return (
     <hr
-      className={`border-0 border-t border-slate-200 dark:border-slate-800 ${className}`}
+      className={`border-0 border-t border-[#E4DDD0] dark:border-[#28332E] ${className}`}
     />
   );
 }
@@ -89,7 +89,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const base =
-    'inline-flex items-center justify-center gap-2 font-medium rounded-lg whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer';
+    'inline-flex items-center justify-center gap-2 font-medium rounded-xl whitespace-nowrap shrink-0 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4D3E] dark:focus-visible:outline-[#58B894] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:translate-y-[0.5px]';
 
   const sizes =
     size === 'lg'
@@ -98,11 +98,11 @@ export function Button({
 
   const variants: Record<ButtonVariant, string> = {
     primary:
-      'bg-slate-900 text-white hover:bg-slate-800 dark:bg-blue-600 dark:text-white dark:hover:bg-blue-500',
+      'bg-[#1B4D3E] text-[#FAF7F2] hover:bg-[#143B2F] shadow-[0_1px_2px_rgba(27,77,62,0.18)] dark:bg-[#58B894] dark:text-[#0A1410] dark:font-semibold dark:hover:bg-[#6EC7A5]',
     secondary:
-      'border border-slate-300 bg-white text-slate-900 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#161C28] dark:text-slate-100 dark:hover:bg-slate-800',
+      'border border-[#D5CCBC] bg-white text-[#1A1D1B] hover:bg-[#F7F4EE] hover:border-[#BEB3A0] dark:border-[#2E3B35] dark:bg-[#1B221F] dark:text-[#F3F1EB] dark:hover:bg-[#222B27]',
     ghost:
-      'text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white',
+      'text-[#464C48] hover:bg-[#F2EDE4]/80 hover:text-[#1A1D1B] dark:text-[#C9CEC8] dark:hover:bg-[#1B221F] dark:hover:text-[#F3F1EB]',
   };
 
   return (
@@ -125,7 +125,7 @@ export function Eyebrow({
 }) {
   return (
     <p
-      className={`text-xs font-medium tracking-wide text-blue-700 dark:text-blue-400 ${className}`}
+      className={`text-xs font-semibold uppercase tracking-[0.11em] text-[#1B4D3E] dark:text-[#58B894] ${className}`}
     >
       {children}
     </p>
@@ -147,24 +147,32 @@ export function DisclosureNotice({
   return (
     <div
       role="note"
-      className={`rounded-xl border p-4 sm:p-5 ${
+      className={`rounded-2xl border p-4 sm:p-5 ${
         tone === 'caution'
-          ? 'border-amber-300/80 bg-amber-50/70 text-amber-950 dark:border-amber-800/70 dark:bg-amber-950/25 dark:text-amber-100'
-          : 'border-slate-200 bg-slate-50/80 text-slate-800 dark:border-slate-800 dark:bg-[#10141D] dark:text-slate-200'
+          ? 'border-[#DFC39D] bg-[#FBF4E9] text-[#3F2A12] dark:border-[#634828] dark:bg-[#231B12] dark:text-[#F3DFC6]'
+          : 'border-[#E4DDD0] bg-[#F2EDE4]/60 text-[#1A1D1B] dark:border-[#28332E] dark:bg-[#141917] dark:text-[#F3F1EB]'
       } ${className}`}
     >
       <div className="flex items-start gap-3">
         <Icon
           className={`mt-0.5 h-5 w-5 shrink-0 ${
             tone === 'caution'
-              ? 'text-amber-700 dark:text-amber-400'
-              : 'text-blue-700 dark:text-blue-400'
+              ? 'text-[#9A6324] dark:text-[#E0A96D]'
+              : 'text-[#1B4D3E] dark:text-[#58B894]'
           }`}
           aria-hidden="true"
         />
         <div className="space-y-1 text-sm leading-relaxed">
           <p className="font-semibold">{title}</p>
-          <p className="text-slate-600 dark:text-slate-300">{body}</p>
+          <p
+            className={
+              tone === 'caution'
+                ? 'text-[#5A3F1F] dark:text-[#DFCBB2]'
+                : 'text-[#464C48] dark:text-[#C9CEC8]'
+            }
+          >
+            {body}
+          </p>
         </div>
       </div>
     </div>

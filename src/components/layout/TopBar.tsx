@@ -22,22 +22,22 @@ export function TopBar({ activeRoute, onNavigate }: TopBarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-[#FAFBFD]/95 backdrop-blur-md dark:border-slate-800 dark:bg-[#090B10]/95">
+    <header className="sticky top-0 z-40 border-b border-[#E4DDD0] bg-[#FAF7F2]/92 backdrop-blur-md dark:border-[#28332E] dark:bg-[#0D100F]/92">
       <Container>
-        <div className="flex h-14 sm:h-16 items-center justify-between gap-8">
-          {/* Zone 1: Single-element brand wordmark */}
+        <div className="flex h-16 items-center justify-between gap-6">
+          {/* Zone 1: Single-element editorial brand wordmark */}
           <a
             href="/"
             onClick={(e) => {
               e.preventDefault();
               handleSelect('home');
             }}
-            className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 rounded"
+            className="font-display text-xl font-semibold tracking-tight text-[#1A1D1B] dark:text-[#F3F1EB] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B4D3E] dark:focus-visible:outline-[#58B894] rounded"
           >
             {t.brandName}
           </a>
 
-          {/* Zone 2: 5 concise single-line navigation links */}
+          {/* Zone 2: Concise single-line navigation links */}
           <nav
             aria-label="Primary navigation"
             className="hidden md:flex items-center gap-6"
@@ -53,10 +53,10 @@ export function TopBar({ activeRoute, onNavigate }: TopBarProps) {
                     handleSelect(item.route);
                   }}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`text-sm font-medium whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 rounded-sm ${
+                  className={`text-sm font-medium whitespace-nowrap shrink-0 py-1.5 border-b-2 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B4D3E] dark:focus-visible:outline-[#58B894] rounded-sm ${
                     isActive
-                      ? 'border-blue-700 text-slate-950 dark:border-blue-400 dark:text-white'
-                      : 'border-transparent text-slate-600 hover:text-slate-950 hover:border-slate-300 dark:text-slate-300 dark:hover:text-white dark:hover:border-slate-700'
+                      ? 'border-[#1B4D3E] text-[#1A1D1B] dark:border-[#58B894] dark:text-[#F3F1EB]'
+                      : 'border-transparent text-[#464C48] hover:text-[#1A1D1B] hover:border-[#D5CCBC] dark:text-[#C9CEC8] dark:hover:text-[#F3F1EB] dark:hover:border-[#394840]'
                   }`}
                 >
                   {t.nav[item.labelKey]}
@@ -82,7 +82,7 @@ export function TopBar({ activeRoute, onNavigate }: TopBarProps) {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label={mobileMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
-              className="inline-flex md:hidden min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-blue-600"
+              className="inline-flex md:hidden min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[#464C48] hover:bg-[#F2EDE4] hover:text-[#1A1D1B] dark:text-[#C9CEC8] dark:hover:bg-[#1B221F] focus-visible:outline-2 focus-visible:outline-[#1B4D3E] dark:focus-visible:outline-[#58B894]"
             >
               {mobileMenuOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -97,7 +97,7 @@ export function TopBar({ activeRoute, onNavigate }: TopBarProps) {
       {mobileMenuOpen && (
         <div
           id="mobile-navigation-drawer"
-          className="md:hidden border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-[#10141D]"
+          className="md:hidden border-t border-[#E4DDD0] bg-[#FAF7F2] dark:border-[#28332E] dark:bg-[#141917]"
         >
           <Container className="py-3 space-y-1">
             <nav aria-label="Mobile navigation" className="flex flex-col">
@@ -112,10 +112,10 @@ export function TopBar({ activeRoute, onNavigate }: TopBarProps) {
                       handleSelect(item.route);
                     }}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`min-h-[44px] flex items-center px-3 rounded-lg text-sm font-medium transition-colors ${
+                    className={`min-h-[44px] flex items-center px-3 rounded-xl text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-slate-100 text-slate-950 dark:bg-slate-800 dark:text-white'
-                        : 'text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800/60'
+                        ? 'bg-[#E9F2EE] text-[#1B4D3E] dark:bg-[#1B2B24] dark:text-[#58B894]'
+                        : 'text-[#464C48] hover:bg-[#F2EDE4]/80 dark:text-[#C9CEC8] dark:hover:bg-[#1B221F]'
                     }`}
                   >
                     {t.nav[item.labelKey]}

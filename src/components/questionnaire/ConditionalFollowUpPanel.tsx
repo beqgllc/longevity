@@ -25,8 +25,8 @@ export function ConditionalFollowUpPanel({
   if (groups.length === 0) return null;
 
   return (
-    <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50/80 p-4 sm:p-5 dark:border-slate-800 dark:bg-[#161C28]">
-      <p className="text-xs font-medium text-blue-700 dark:text-blue-400">
+    <div className="mt-6 rounded-2xl border border-[#E4DDD0] bg-[#FAF7F2] p-4 sm:p-5 dark:border-[#28332E] dark:bg-[#1B221F]">
+      <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#1B4D3E] dark:text-[#58B894]">
         {ui.followUpTitle}
       </p>
 
@@ -34,10 +34,10 @@ export function ConditionalFollowUpPanel({
         {groups.map((group) => (
           <div key={group.id} className="space-y-4">
             <div>
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <h3 className="text-sm font-semibold text-[#1A1D1B] dark:text-[#F3F1EB]">
                 {group.title}
               </h3>
-              <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+              <p className="mt-0.5 text-xs text-[#626964] dark:text-[#98A19B]">
                 {group.description}
               </p>
             </div>
@@ -54,7 +54,7 @@ export function ConditionalFollowUpPanel({
                 <div key={field.id} className="space-y-2">
                   <label
                     htmlFor={field.id}
-                    className="block text-sm font-medium text-slate-800 dark:text-slate-200"
+                    className="block text-sm font-medium text-[#1A1D1B] dark:text-[#F3F1EB]"
                   >
                     {field.displayText}
                   </label>
@@ -70,7 +70,7 @@ export function ConditionalFollowUpPanel({
                         const raw = e.target.value;
                         onChangeFollowUp(field.id, raw === '' ? null : Number(raw));
                       }}
-                      className="min-h-[44px] w-full max-w-xs rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 font-mono-tabular focus-visible:outline-2 focus-visible:outline-blue-600 dark:border-slate-700 dark:bg-[#10141D] dark:text-slate-100"
+                      className="min-h-[44px] w-full max-w-xs rounded-xl border border-[#D5CCBC] bg-white px-3 py-2 text-sm text-[#1A1D1B] font-mono-tabular focus-visible:outline-2 focus-visible:outline-[#1B4D3E] dark:border-[#394840] dark:bg-[#141917] dark:text-[#F3F1EB] dark:focus-visible:outline-[#58B894]"
                     />
                   )}
 
@@ -81,7 +81,7 @@ export function ConditionalFollowUpPanel({
                       maxLength={field.validation.maxLength}
                       value={typeof currentVal === 'string' ? currentVal : ''}
                       onChange={(e) => onChangeFollowUp(field.id, e.target.value)}
-                      className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-blue-600 dark:border-slate-700 dark:bg-[#10141D] dark:text-slate-100"
+                      className="min-h-[44px] w-full rounded-xl border border-[#D5CCBC] bg-white px-3 py-2 text-sm text-[#1A1D1B] focus-visible:outline-2 focus-visible:outline-[#1B4D3E] dark:border-[#394840] dark:bg-[#141917] dark:text-[#F3F1EB] dark:focus-visible:outline-[#58B894]"
                     />
                   )}
 
@@ -97,10 +97,10 @@ export function ConditionalFollowUpPanel({
                               onChangeFollowUp(field.id, selected ? null : opt.value)
                             }
                             aria-pressed={selected}
-                            className={`min-h-[44px] rounded-lg border px-3 py-2 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-blue-600 cursor-pointer ${
+                            className={`min-h-[44px] rounded-xl border px-3.5 py-2 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[#1B4D3E] dark:focus-visible:outline-[#58B894] cursor-pointer ${
                               selected
-                                ? 'border-blue-600 bg-blue-50 text-slate-950 font-medium dark:border-blue-400 dark:bg-blue-950/40 dark:text-white'
-                                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#10141D] dark:text-slate-300 dark:hover:bg-slate-800/60'
+                                ? 'border-[#1B4D3E] bg-[#E9F2EE] text-[#1A1D1B] font-medium dark:border-[#58B894] dark:bg-[#192923] dark:text-[#F3F1EB]'
+                                : 'border-[#E4DDD0] bg-white text-[#464C48] hover:bg-[#FAF7F2] dark:border-[#28332E] dark:bg-[#141917] dark:text-[#C9CEC8] dark:hover:bg-[#222B27]'
                             }`}
                           >
                             {translateAnswerOption(preferences.language, opt.value, opt.label)}
@@ -134,10 +134,10 @@ export function ConditionalFollowUpPanel({
                               }
                             }}
                             aria-pressed={selected}
-                            className={`min-h-[44px] rounded-lg border px-3 py-2 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-blue-600 cursor-pointer ${
+                            className={`min-h-[44px] rounded-xl border px-3.5 py-2 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[#1B4D3E] dark:focus-visible:outline-[#58B894] cursor-pointer ${
                               selected
-                                ? 'border-blue-600 bg-blue-50 text-slate-950 font-medium dark:border-blue-400 dark:bg-blue-950/40 dark:text-white'
-                                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#10141D] dark:text-slate-300 dark:hover:bg-slate-800/60'
+                                ? 'border-[#1B4D3E] bg-[#E9F2EE] text-[#1A1D1B] font-medium dark:border-[#58B894] dark:bg-[#192923] dark:text-[#F3F1EB]'
+                                : 'border-[#E4DDD0] bg-white text-[#464C48] hover:bg-[#FAF7F2] dark:border-[#28332E] dark:bg-[#141917] dark:text-[#C9CEC8] dark:hover:bg-[#222B27]'
                             }`}
                           >
                             {translateAnswerOption(preferences.language, opt.value, opt.label)}

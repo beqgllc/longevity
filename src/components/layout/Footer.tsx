@@ -20,14 +20,14 @@ export function Footer({ onNavigate }: FooterProps) {
   ];
 
   return (
-    <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-[#090B10]">
+    <footer className="border-t border-[#E4DDD0] bg-[#F5F1E9] dark:border-[#28332E] dark:bg-[#0D100F]">
       <Container className="py-10 sm:py-12">
         <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
           <div className="max-w-md space-y-2">
-            <p className="font-display text-base font-bold tracking-tight text-slate-900 dark:text-slate-100">
+            <p className="font-display text-lg font-semibold tracking-tight text-[#1A1D1B] dark:text-[#F3F1EB]">
               {t.brandName}
             </p>
-            <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            <p className="text-sm leading-relaxed text-[#464C48] dark:text-[#98A19B]">
               {t.footer.tagline}
             </p>
           </div>
@@ -44,7 +44,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   e.preventDefault();
                   onNavigate(link.route);
                 }}
-                className="min-h-[44px] inline-flex items-center text-sm text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-slate-100 transition-colors whitespace-nowrap"
+                className="min-h-[44px] inline-flex items-center text-sm text-[#464C48] hover:text-[#1B4D3E] dark:text-[#98A19B] dark:hover:text-[#58B894] transition-colors whitespace-nowrap"
               >
                 {link.label}
               </a>
@@ -52,9 +52,9 @@ export function Footer({ onNavigate }: FooterProps) {
           </nav>
         </div>
 
-        <div className="mt-8 border-t border-slate-200 pt-6 dark:border-slate-800 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-slate-500 dark:text-slate-400">
+        <div className="mt-8 border-t border-[#E4DDD0] pt-6 dark:border-[#28332E] flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-[#626964] dark:text-[#98A19B]">
           <p className="max-w-2xl leading-relaxed">{t.footer.scientificNotice}</p>
-          <p className="whitespace-nowrap shrink-0">
+          <p className="whitespace-nowrap shrink-0 font-mono-tabular">
             © {new Date().getFullYear()} {t.footer.copyright}
           </p>
         </div>

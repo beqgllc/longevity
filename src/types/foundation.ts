@@ -1,6 +1,7 @@
 export type AppRoute =
   | 'home'
   | 'assessment'
+  | 'results'
   | 'methodology'
   | 'premium'
   | 'faq'

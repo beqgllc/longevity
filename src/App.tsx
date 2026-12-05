@@ -9,6 +9,7 @@ import { HomePage } from './pages/HomePage';
 import { MethodologyPage } from './pages/MethodologyPage';
 import { PremiumPage } from './pages/PremiumPage';
 import { PrivacyPage } from './pages/PrivacyPage';
+import { ResultsPage } from './pages/ResultsPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { TermsPage } from './pages/TermsPage';
 import type { AppRoute } from './types/foundation';
@@ -43,6 +44,8 @@ function AppRouter() {
         return <HomePage onNavigate={navigate} />;
       case 'assessment':
         return <AssessmentPage onNavigate={navigate} />;
+      case 'results':
+        return <ResultsPage onNavigate={navigate} />;
       case 'methodology':
         return <MethodologyPage />;
       case 'premium':

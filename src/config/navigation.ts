@@ -17,6 +17,7 @@ export const PRIMARY_NAV_ITEMS: NavItem[] = [
 export const ROUTE_PATHS: Record<AppRoute, string> = {
   home: '/',
   assessment: '/assessment',
+  results: '/results',
   methodology: '/methodology',
   premium: '/premium',
   faq: '/faq',

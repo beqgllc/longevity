@@ -239,15 +239,15 @@ export function PremiumExperiencePanel({
       {/* Service 1: Personalized Longevity Roadmap Preview & Tracking */}
       <Surface className="p-5 sm:p-7 space-y-5">
         <div className="space-y-1">
-          <h3 className="font-display text-lg sm:text-xl font-semibold text-slate-900 dark:text-slate-50">
+          <h3 className="font-display text-xl font-semibold text-[#1A1D1B] dark:text-[#F3F1EB]">
             Personalized Longevity Improvement Roadmap
           </h3>
-          <p className="text-sm text-slate-600 dark:text-slate-300">
+          <p className="text-sm text-[#464C48] dark:text-[#C9CEC8]">
             Prioritized modifiable habits generated independently from the statistical engine and linked to established public health guidelines.
           </p>
         </div>
 
-        <div className="divide-y divide-slate-200 dark:divide-slate-800">
+        <div className="divide-y divide-[#E4DDD0] dark:divide-[#28332E]">
           {roadmap.map((rec) => {
             const done = Boolean(completedSteps[rec.id]);
             return (
@@ -261,28 +261,28 @@ export function PremiumExperiencePanel({
                         [rec.id]: !done,
                       }))
                     }
-                    className="flex min-h-[44px] items-start gap-3 text-left cursor-pointer"
+                    className="flex min-h-[44px] items-start gap-3 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1B4D3E] dark:focus-visible:outline-[#58B894] rounded"
                   >
                     {done ? (
-                      <CheckSquare className="mt-0.5 h-5 w-5 shrink-0 text-blue-600 dark:text-blue-400" />
+                      <CheckSquare className="mt-0.5 h-5 w-5 shrink-0 text-[#1B4D3E] dark:text-[#58B894]" />
                     ) : (
-                      <Square className="mt-0.5 h-5 w-5 shrink-0 text-slate-400" />
+                      <Square className="mt-0.5 h-5 w-5 shrink-0 text-[#8F9691] dark:text-[#68736D]" />
                     )}
                     <div>
-                      <p className="font-medium text-slate-900 dark:text-slate-100">
+                      <p className="font-medium text-[#1A1D1B] dark:text-[#F3F1EB]">
                         {rec.title}
                       </p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                      <p className="text-xs font-mono-tabular text-[#626964] dark:text-[#98A19B]">
                         {rec.domain} · Priority: {rec.priority} · Evidence: {rec.evidenceStrength}
                       </p>
                     </div>
                   </button>
                 </div>
 
-                <p className="text-sm text-slate-600 dark:text-slate-300 pl-8">
+                <p className="text-sm text-[#464C48] dark:text-[#C9CEC8] pl-8">
                   {rec.whyRelevant} {rec.suggestedAction}
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400 pl-8">
+                <p className="text-xs text-[#626964] dark:text-[#98A19B] pl-8">
                   Safety: {rec.safetyNote} {rec.noGuaranteeNotice}
                 </p>
 
@@ -293,7 +293,7 @@ export function PremiumExperiencePanel({
                       href={ref.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:underline dark:text-blue-400"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#1B4D3E] hover:underline dark:text-[#58B894]"
                     >
                       <span>
                         {ref.organization} ({ref.year})
@@ -312,15 +312,15 @@ export function PremiumExperiencePanel({
       <Surface className="p-5 sm:p-7 space-y-5">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-50">
+            <h3 className="font-display text-xl font-semibold text-[#1A1D1B] dark:text-[#F3F1EB]">
               Account Storage, Lifetime Premium ($1.99) & AI Assistant
             </h3>
-            <p className="text-sm text-slate-600 dark:text-slate-300">
+            <p className="text-sm text-[#464C48] dark:text-[#C9CEC8]">
               Optional account features protected by row-level security and server-verified Stripe webhooks.
             </p>
           </div>
           {isLifetimePremium && (
-            <span className="text-xs font-semibold text-blue-700 dark:text-blue-400">
+            <span className="text-xs font-semibold text-[#1B4D3E] dark:text-[#58B894]">
               Server-Verified Lifetime Premium Active
             </span>
           )}
@@ -340,10 +340,10 @@ export function PremiumExperiencePanel({
                   key={mode}
                   type="button"
                   onClick={() => setAuthMode(mode)}
-                  className={`min-h-[40px] rounded-lg px-3 text-xs font-medium cursor-pointer ${
+                  className={`min-h-[40px] rounded-xl px-3.5 text-xs font-medium cursor-pointer transition-colors ${
                     authMode === mode
-                      ? 'bg-slate-900 text-white dark:bg-blue-600'
-                      : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                      ? 'bg-[#1B4D3E] text-[#FAF7F2] dark:bg-[#58B894] dark:text-[#0A1410]'
+                      : 'bg-[#F2EDE4] text-[#464C48] dark:bg-[#1B221F] dark:text-[#C9CEC8]'
                   }`}
                 >
                   {mode === 'signin'
@@ -356,7 +356,7 @@ export function PremiumExperiencePanel({
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="auth-email" className="block text-xs font-medium">
+              <label htmlFor="auth-email" className="block text-xs font-medium text-[#464C48] dark:text-[#C9CEC8]">
                 Email Address
               </label>
               <input
@@ -365,13 +365,13 @@ export function PremiumExperiencePanel({
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 text-sm dark:border-slate-700 dark:bg-[#161C28]"
+                className="min-h-[44px] w-full rounded-xl border border-[#D5CCBC] bg-white px-3 text-sm text-[#1A1D1B] dark:border-[#394840] dark:bg-[#1B221F] dark:text-[#F3F1EB]"
               />
             </div>
 
             {authMode !== 'reset' && (
               <div className="space-y-1.5">
-                <label htmlFor="auth-password" className="block text-xs font-medium">
+                <label htmlFor="auth-password" className="block text-xs font-medium text-[#464C48] dark:text-[#C9CEC8]">
                   Password
                 </label>
                 <input
@@ -381,16 +381,16 @@ export function PremiumExperiencePanel({
                   minLength={8}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 text-sm dark:border-slate-700 dark:bg-[#161C28]"
+                  className="min-h-[44px] w-full rounded-xl border border-[#D5CCBC] bg-white px-3 text-sm text-[#1A1D1B] dark:border-[#394840] dark:bg-[#1B221F] dark:text-[#F3F1EB]"
                 />
               </div>
             )}
 
             {authError && (
-              <p className="text-xs text-rose-700 dark:text-rose-400">{authError}</p>
+              <p className="text-xs text-[#9F2D2D] dark:text-[#F28B82]">{authError}</p>
             )}
             {authMessage && (
-              <p className="text-xs text-blue-700 dark:text-blue-400">{authMessage}</p>
+              <p className="text-xs text-[#1B4D3E] dark:text-[#58B894]">{authMessage}</p>
             )}
 
             <Button type="submit">
@@ -404,8 +404,8 @@ export function PremiumExperiencePanel({
         ) : (
           <div className="space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-              <p className="text-slate-700 dark:text-slate-300">
-                Signed in as <span className="font-semibold">{userEmail}</span>
+              <p className="text-[#464C48] dark:text-[#C9CEC8]">
+                Signed in as <span className="font-semibold text-[#1A1D1B] dark:text-[#F3F1EB]">{userEmail}</span>
               </p>
               <div className="flex flex-wrap gap-2">
                 {!isLifetimePremium && (
@@ -422,14 +422,14 @@ export function PremiumExperiencePanel({
             </div>
 
             {/* Explicit Health-Data Consent Gate */}
-            <label className="flex min-h-[44px] items-start gap-3 rounded-lg border border-slate-200 p-3.5 text-sm dark:border-slate-800 cursor-pointer">
+            <label className="flex min-h-[44px] items-start gap-3 rounded-xl border border-[#E4DDD0] p-3.5 text-sm dark:border-[#28332E] cursor-pointer">
               <input
                 type="checkbox"
                 checked={consentGranted}
                 onChange={(e) => handleToggleConsent(e.target.checked)}
-                className="mt-1 h-4 w-4 accent-blue-600"
+                className="mt-1 h-4 w-4 accent-[#1B4D3E] dark:accent-[#58B894]"
               />
-              <span className="text-slate-700 dark:text-slate-300">
+              <span className="text-[#464C48] dark:text-[#C9CEC8]">
                 I explicitly consent to storing my normalized health assessment responses in my private, row-level-secured account history.
               </span>
             </label>
@@ -443,20 +443,20 @@ export function PremiumExperiencePanel({
                 Save Assessment Snapshot
               </Button>
               {statusNotice && (
-                <p className="text-xs text-slate-600 dark:text-slate-300">{statusNotice}</p>
+                <p className="text-xs text-[#464C48] dark:text-[#C9CEC8]">{statusNotice}</p>
               )}
             </div>
 
             {savedAssessments.length > 0 && (
               <div className="space-y-2">
-                <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <p className="text-xs font-semibold text-[#464C48] dark:text-[#C9CEC8]">
                   Saved Assessment History ({savedAssessments.length})
                 </p>
-                <div className="divide-y divide-slate-200 dark:divide-slate-800 rounded-lg border border-slate-200 dark:border-slate-800">
+                <div className="divide-y divide-[#E4DDD0] dark:divide-[#28332E] rounded-xl border border-[#E4DDD0] dark:border-[#28332E]">
                   {savedAssessments.map((item) => (
                     <div key={item.id} className="p-3 flex items-center justify-between text-xs">
                       <span>{item.label}</span>
-                      <span className="font-mono-tabular text-slate-500">
+                      <span className="font-mono-tabular text-[#626964] dark:text-[#98A19B]">
                         {item.model_id ?? 'unassigned'} · {item.calculation_status}
                       </span>
                     </div>
@@ -466,32 +466,32 @@ export function PremiumExperiencePanel({
             )}
 
             {/* Service 2: Server-Protected AI Longevity Assistant */}
-            <div className="border-t border-slate-200 pt-5 dark:border-slate-800 space-y-4">
+            <div className="border-t border-[#E4DDD0] pt-5 dark:border-[#28332E] space-y-4">
               <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-                <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <Sparkles className="h-4 w-4 text-[#1B4D3E] dark:text-[#58B894]" aria-hidden="true" />
+                <h4 className="text-sm font-semibold text-[#1A1D1B] dark:text-[#F3F1EB]">
                   AI Longevity Assistant (Educational Only · Distinct from Statistical Engine)
                 </h4>
               </div>
 
               {!isLifetimePremium ? (
-                <p className="text-xs text-slate-600 dark:text-slate-400">
+                <p className="text-xs text-[#626964] dark:text-[#98A19B]">
                   Server-verified Lifetime Premium ($1.99 one-time) is required to unlock the AI Longevity Assistant.
                 </p>
               ) : (
                 <div className="space-y-3">
                   {assistantHistory.length > 0 && (
-                    <div className="space-y-3 max-h-72 overflow-y-auto rounded-lg border border-slate-200 p-3 dark:border-slate-800">
+                    <div className="space-y-3 max-h-72 overflow-y-auto rounded-xl border border-[#E4DDD0] p-3 dark:border-[#28332E]">
                       {assistantHistory.map((msg, idx) => (
                         <div key={idx} className="space-y-1 text-sm">
-                          <p className="text-xs font-semibold text-slate-500">
+                          <p className="text-xs font-semibold text-[#626964] dark:text-[#98A19B]">
                             {msg.role === 'user' ? 'You' : 'AI Educational Assistant'}
                           </p>
-                          <p className="text-slate-800 dark:text-slate-200 whitespace-pre-wrap">
+                          <p className="text-[#1A1D1B] dark:text-[#F3F1EB] whitespace-pre-wrap">
                             {msg.text}
                           </p>
                           {msg.disclaimer && (
-                            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                            <p className="text-[11px] text-[#626964] dark:text-[#98A19B]">
                               {msg.disclaimer}
                             </p>
                           )}
@@ -506,7 +506,7 @@ export function PremiumExperiencePanel({
                       value={assistantInput}
                       onChange={(e) => setAssistantInput(e.target.value)}
                       placeholder="Ask about your roadmap or how uncertainty intervals work..."
-                      className="min-h-[44px] flex-1 rounded-lg border border-slate-300 bg-white px-3 text-sm dark:border-slate-700 dark:bg-[#161C28]"
+                      className="min-h-[44px] flex-1 rounded-xl border border-[#D5CCBC] bg-white px-3 text-sm text-[#1A1D1B] dark:border-[#394840] dark:bg-[#1B221F] dark:text-[#F3F1EB]"
                     />
                     <Button type="submit" disabled={assistantBusy}>
                       <Send className="h-4 w-4" aria-hidden="true" />

@@ -4,6 +4,7 @@ import type {
   MortalityDataset,
   StatisticalModelDefinition,
   SurvivalCurvePoint,
+  SurvivalCurveUncertaintyPoint,
   UncertaintyBreakdown,
 } from './types.ts';
 
@@ -99,6 +100,8 @@ export function computeUncertaintyIntervals(params: {
   const paramSamples: number[] = [];
   const popSamples: number[] = [];
   const combinedSamples: number[] = [];
+  const survivalSamplesByAgeIndex: number[][] = pointSurvivalCurve.map(() => []);
+  const qxSamplesByAgeIndex: number[][] = pointSurvivalCurve.map(() => []);
 
   for (let i = 0; i < bootstrapIterations; i++) {
     // 1. Parameter uncertainty draw (model log-HR standard errors, widened for missingness)
@@ -151,11 +154,34 @@ export function computeUncertaintyIntervals(params: {
       baselineQxOverrides: qxOverrides,
     });
     combinedSamples.push(combinedRun.estimatedRemainingYears);
+    for (let ageIdx = 0; ageIdx < combinedRun.curve.length; ageIdx++) {
+      const pt = combinedRun.curve[ageIdx];
+      survivalSamplesByAgeIndex[ageIdx]?.push(pt.cumulativeSurvival);
+      qxSamplesByAgeIndex[ageIdx]?.push(pt.adjustedQx);
+    }
   }
 
   paramSamples.sort((a, b) => a - b);
   popSamples.sort((a, b) => a - b);
   combinedSamples.sort((a, b) => a - b);
+
+  const survivalCurveInterval90: SurvivalCurveUncertaintyPoint[] = pointSurvivalCurve.map(
+    (pt, ageIdx) => {
+      const sortedSurvival = (survivalSamplesByAgeIndex[ageIdx] ?? [pt.cumulativeSurvival])
+        .slice()
+        .sort((a, b) => a - b);
+      const sortedQx = (qxSamplesByAgeIndex[ageIdx] ?? [pt.adjustedQx])
+        .slice()
+        .sort((a, b) => a - b);
+      return {
+        age: pt.age,
+        lowerSurvival: Number(quantile(sortedSurvival, 0.05).toFixed(4)),
+        upperSurvival: Number(quantile(sortedSurvival, 0.95).toFixed(4)),
+        lowerQx: Number(quantile(sortedQx, 0.05).toFixed(6)),
+        upperQx: Number(quantile(sortedQx, 0.95).toFixed(6)),
+      };
+    }
+  );
 
   const lower90 = Number(quantile(combinedSamples, 0.05).toFixed(1));
   const upper90 = Number(quantile(combinedSamples, 0.95).toFixed(1));
@@ -181,6 +207,7 @@ export function computeUncertaintyIntervals(params: {
       lower: Number((currentAge + lower90).toFixed(1)),
       upper: Number((currentAge + upper90).toFixed(1)),
     },
+    survivalCurveInterval90,
     components: {
       modelParameterSpreadYears: paramSpread,
       populationMortalitySpreadYears: popSpread,
