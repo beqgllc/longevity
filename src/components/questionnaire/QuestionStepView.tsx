@@ -16,6 +16,7 @@ import {
   QUESTION_UI_TRANSLATIONS,
 } from '../../i18n/questionnaireTranslations';
 import { ConditionalFollowUpPanel } from './ConditionalFollowUpPanel';
+import { translateAnswerOption } from '../../i18n/answerOptionTranslations';
 
 interface QuestionStepViewProps {
   question: PrimaryQuestionDefinition;
@@ -190,7 +191,7 @@ export function QuestionStepView({
                     onChange={() => onChangeAnswer(opt.value)}
                     className="h-4 w-4 shrink-0 accent-blue-600"
                   />
-                  <span>{opt.label}</span>
+                  <span>{translateAnswerOption(lang, opt.value, opt.label)}</span>
                 </label>
               );
             })}
@@ -239,7 +240,7 @@ export function QuestionStepView({
                     }}
                     className="sr-only"
                   />
-                  <span>{opt.label}</span>
+                  <span>{translateAnswerOption(lang, opt.value, opt.label)}</span>
                 </label>
               );
             })}
