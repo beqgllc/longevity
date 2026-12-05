@@ -291,7 +291,7 @@ export function AssessmentOutcomeView({
                 {copy.suitability}
               </p>
               <p className="text-2xl font-bold capitalize text-slate-900 dark:text-slate-50">
-                {est.suitability.suitabilityLevel}
+                {copy.suitabilityLevels[est.suitability.suitabilityLevel]}
               </p>
               <p className="text-xs font-mono-tabular text-slate-600 dark:text-slate-400">
                 {copy.questionsAnswered(est.suitability.answeredCount, est.suitability.totalPrimaryCount)}
@@ -430,7 +430,7 @@ export function AssessmentOutcomeView({
                   {est.uncertainty.explanation}
                 </p>
                 <p className="text-xs font-mono-tabular text-slate-500 dark:text-slate-400">
-                  {copy.parameterSpread}: ±{(est.uncertainty.components.modelParameterSpreadYears / 2).toFixed(2)} yrs · {copy.mortalityTableSpread}: ±{(est.uncertainty.components.populationMortalitySpreadYears / 2).toFixed(2)} yrs
+                  {copy.parameterSpread}: ±{(est.uncertainty.components.modelParameterSpreadYears / 2).toFixed(2)} {copy.yearsShort} · {copy.mortalityTableSpread}: ±{(est.uncertainty.components.populationMortalitySpreadYears / 2).toFixed(2)} {copy.yearsShort}
                 </p>
               </div>
 
