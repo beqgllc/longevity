@@ -111,7 +111,52 @@ export async function createServer() {
         return;
       }
 
-      // Duplicate webhook protection via atomic insert into stripe_webhook_events
+      const isCheckoutPaymentEvent =
+        event.type === 'checkout.session.completed' ||
+        event.type === 'checkout.session.async_payment_succeeded';
+
+      if (isCheckoutPaymentEvent) {
+        const session = event.data.object as Stripe.Checkout.Session;
+        const userId = session.metadata?.user_id || session.client_reference_id;
+        const isExpectedPurchase =
+          session.metadata?.entitlement === 'lifetime_premium_199' &&
+          session.payment_status === 'paid' &&
+          session.amount_total === 199 &&
+          session.currency === 'usd';
+
+        if (isExpectedPurchase) {
+          if (!userId) {
+            res.status(400).json({ error: 'Paid Checkout session is missing its user reference.' });
+            return;
+          }
+
+          const { error: entitlementError } = await supabaseAdmin
+            .from('premium_entitlements')
+            .upsert({
+              user_id: userId,
+              is_lifetime_premium: true,
+              stripe_customer_id:
+                typeof session.customer === 'string' ? session.customer : null,
+              stripe_checkout_session_id: session.id,
+              stripe_payment_intent_id:
+                typeof session.payment_intent === 'string'
+                  ? session.payment_intent
+                  : null,
+              amount_cents: 199,
+              currency: 'usd',
+              granted_at: new Date().toISOString(),
+            });
+
+          if (entitlementError) {
+            // Do not acknowledge the event: Stripe must retry until entitlement is persisted.
+            res.status(500).json({ error: 'Unable to persist the premium entitlement.' });
+            return;
+          }
+        }
+      }
+
+      // Record the event only after all required side effects have succeeded.
+      // A retry after a failed database write must remain eligible for processing.
       const { error: idempotencyError } = await supabaseAdmin
         .from('stripe_webhook_events')
         .insert({
@@ -120,36 +165,14 @@ export async function createServer() {
           livemode: event.livemode,
         });
 
-      if (idempotencyError) {
-        // Unique constraint violation means this event was already processed cleanly
+      if (idempotencyError?.code === '23505') {
         res.json({ received: true, duplicate: true });
         return;
       }
 
-      if (event.type === 'checkout.session.completed') {
-        const session = event.data.object as Stripe.Checkout.Session;
-        const userId = session.metadata?.user_id || session.client_reference_id;
-        if (
-          userId &&
-          session.payment_status === 'paid' &&
-          session.amount_total === 199 &&
-          session.currency === 'usd'
-        ) {
-          await supabaseAdmin.from('premium_entitlements').upsert({
-            user_id: userId,
-            is_lifetime_premium: true,
-            stripe_customer_id:
-              typeof session.customer === 'string' ? session.customer : null,
-            stripe_checkout_session_id: session.id,
-            stripe_payment_intent_id:
-              typeof session.payment_intent === 'string'
-                ? session.payment_intent
-                : null,
-            amount_cents: 199,
-            currency: 'usd',
-            granted_at: new Date().toISOString(),
-          });
-        }
+      if (idempotencyError) {
+        res.status(500).json({ error: 'Unable to record the Stripe event.' });
+        return;
       }
 
       res.json({ received: true });
