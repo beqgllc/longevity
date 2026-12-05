@@ -19,6 +19,7 @@ const SUPABASE_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL |
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
 const STRIPE_SECRET_KEY = process.env.STRIPE_SECRET_KEY || '';
 const STRIPE_WEBHOOK_SECRET = process.env.STRIPE_WEBHOOK_SECRET || '';
+const STRIPE_LIFETIME_PRICE_ID = process.env.STRIPE_LIFETIME_PRICE_ID || '';
 const APP_URL = process.env.APP_URL || `http://localhost:${PORT}`;
 
 const supabaseAdmin =
@@ -262,9 +263,9 @@ export async function createServer() {
   });
 
   app.post('/api/stripe/checkout', async (req: Request, res: Response) => {
-    if (!stripe || !supabaseAdmin) {
+    if (!stripe || !supabaseAdmin || !STRIPE_LIFETIME_PRICE_ID) {
       res.status(503).json({
-        error: 'Payment checkout is not yet configured in environment secrets.',
+        error: 'Stripe, Supabase, and the Lifetime Premium price must be configured on the server.',
       });
       return;
     }
@@ -294,15 +295,7 @@ export async function createServer() {
         },
         line_items: [
           {
-            price_data: {
-              currency: 'usd',
-              unit_amount: 199,
-              product_data: {
-                name: 'Left to Live — Lifetime Premium',
-                description:
-                  'One-time purchase unlocking saved history, comparisons, personalized roadmap, and AI longevity assistant.',
-              },
-            },
+            price: STRIPE_LIFETIME_PRICE_ID,
             quantity: 1,
           },
         ],
