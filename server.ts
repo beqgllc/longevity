@@ -19,6 +19,7 @@ const SUPABASE_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL |
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
 const STRIPE_SECRET_KEY = process.env.STRIPE_SECRET_KEY || '';
 const STRIPE_WEBHOOK_SECRET = process.env.STRIPE_WEBHOOK_SECRET || '';
+const STRIPE_LIFETIME_PRICE_ID = process.env.STRIPE_LIFETIME_PRICE_ID || '';
 const APP_URL = process.env.APP_URL || `http://localhost:${PORT}`;
 
 const supabaseAdmin =
@@ -111,7 +112,52 @@ export async function createServer() {
         return;
       }
 
-      // Duplicate webhook protection via atomic insert into stripe_webhook_events
+      const isCheckoutPaymentEvent =
+        event.type === 'checkout.session.completed' ||
+        event.type === 'checkout.session.async_payment_succeeded';
+
+      if (isCheckoutPaymentEvent) {
+        const session = event.data.object as Stripe.Checkout.Session;
+        const userId = session.metadata?.user_id || session.client_reference_id;
+        const isExpectedPurchase =
+          session.metadata?.entitlement === 'lifetime_premium_199' &&
+          session.payment_status === 'paid' &&
+          session.amount_total === 199 &&
+          session.currency === 'usd';
+
+        if (isExpectedPurchase) {
+          if (!userId) {
+            res.status(400).json({ error: 'Paid Checkout session is missing its user reference.' });
+            return;
+          }
+
+          const { error: entitlementError } = await supabaseAdmin
+            .from('premium_entitlements')
+            .upsert({
+              user_id: userId,
+              is_lifetime_premium: true,
+              stripe_customer_id:
+                typeof session.customer === 'string' ? session.customer : null,
+              stripe_checkout_session_id: session.id,
+              stripe_payment_intent_id:
+                typeof session.payment_intent === 'string'
+                  ? session.payment_intent
+                  : null,
+              amount_cents: 199,
+              currency: 'usd',
+              granted_at: new Date().toISOString(),
+            });
+
+          if (entitlementError) {
+            // Do not acknowledge the event: Stripe must retry until entitlement is persisted.
+            res.status(500).json({ error: 'Unable to persist the premium entitlement.' });
+            return;
+          }
+        }
+      }
+
+      // Record the event only after all required side effects have succeeded.
+      // A retry after a failed database write must remain eligible for processing.
       const { error: idempotencyError } = await supabaseAdmin
         .from('stripe_webhook_events')
         .insert({
@@ -120,36 +166,14 @@ export async function createServer() {
           livemode: event.livemode,
         });
 
-      if (idempotencyError) {
-        // Unique constraint violation means this event was already processed cleanly
+      if (idempotencyError?.code === '23505') {
         res.json({ received: true, duplicate: true });
         return;
       }
 
-      if (event.type === 'checkout.session.completed') {
-        const session = event.data.object as Stripe.Checkout.Session;
-        const userId = session.metadata?.user_id || session.client_reference_id;
-        if (
-          userId &&
-          session.payment_status === 'paid' &&
-          session.amount_total === 199 &&
-          session.currency === 'usd'
-        ) {
-          await supabaseAdmin.from('premium_entitlements').upsert({
-            user_id: userId,
-            is_lifetime_premium: true,
-            stripe_customer_id:
-              typeof session.customer === 'string' ? session.customer : null,
-            stripe_checkout_session_id: session.id,
-            stripe_payment_intent_id:
-              typeof session.payment_intent === 'string'
-                ? session.payment_intent
-                : null,
-            amount_cents: 199,
-            currency: 'usd',
-            granted_at: new Date().toISOString(),
-          });
-        }
+      if (idempotencyError) {
+        res.status(500).json({ error: 'Unable to record the Stripe event.' });
+        return;
       }
 
       res.json({ received: true });
@@ -239,9 +263,9 @@ export async function createServer() {
   });
 
   app.post('/api/stripe/checkout', async (req: Request, res: Response) => {
-    if (!stripe || !supabaseAdmin) {
+    if (!stripe || !supabaseAdmin || !STRIPE_LIFETIME_PRICE_ID) {
       res.status(503).json({
-        error: 'Payment checkout is not yet configured in environment secrets.',
+        error: 'Stripe, Supabase, and the Lifetime Premium price must be configured on the server.',
       });
       return;
     }
@@ -271,15 +295,7 @@ export async function createServer() {
         },
         line_items: [
           {
-            price_data: {
-              currency: 'usd',
-              unit_amount: 199,
-              product_data: {
-                name: 'Left to Live — Lifetime Premium',
-                description:
-                  'One-time purchase unlocking saved history, comparisons, personalized roadmap, and AI longevity assistant.',
-              },
-            },
+            price: STRIPE_LIFETIME_PRICE_ID,
             quantity: 1,
           },
         ],

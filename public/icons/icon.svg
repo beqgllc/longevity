@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Left to Live</title>
+  <desc id="desc">A rising horizon within a circular time arc, representing perspective and the value of time.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17243B"/>
+      <stop offset="1" stop-color="#080D18"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F5D99A"/>
+      <stop offset="1" stop-color="#C69A58"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="170" fill="none" stroke="#9BAEC6" stroke-opacity=".18" stroke-width="3"/>
+  <path d="M256 86a170 170 0 0 1 147 85" fill="none" stroke="#D7B77C" stroke-width="8" stroke-linecap="round"/>
+  <path d="M256 426a170 170 0 0 1-147-85" fill="none" stroke="#9BAEC6" stroke-opacity=".38" stroke-width="8" stroke-linecap="round"/>
+  <path d="M150 310a106 106 0 0 1 212 0" fill="none" stroke="url(#sun)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M126 326h260" fill="none" stroke="#E9EEF5" stroke-opacity=".88" stroke-width="8" stroke-linecap="round"/>
+  <path d="M164 365h184" fill="none" stroke="#9BAEC6" stroke-opacity=".38" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="256" cy="204" r="11" fill="#F5D99A"/>
+</svg>
