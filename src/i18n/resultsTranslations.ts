@@ -30,6 +30,7 @@ export interface ResultsCopy {
   uncertainty90: string;
   individualIqr: string;
   suitability: string;
+  suitabilityLevels: { high: string; moderate: string; limited: string };
   questionsAnswered: (answered: number, total: number) => string;
   survivalCurveTitle: string;
   baselineCurveDescription: string;
@@ -79,6 +80,7 @@ export const RESULTS_TRANSLATIONS: Record<SupportedLanguage, ResultsCopy> = {
     uncertainty90: '90% Model Uncertainty Interval',
     individualIqr: 'Individual outcome IQR',
     suitability: 'Model-Data Suitability',
+    suitabilityLevels: { high: 'High', moderate: 'Moderate', limited: 'Limited' },
     questionsAnswered: (answered, total) => `${answered} / ${total} questions answered`,
     survivalCurveTitle: 'Cumulative Survival Probability Curve S(t)',
     baselineCurveDescription: 'Shows the unadjusted U.S. 2024 CDC/NCHS period survival curve from the current age (HR = 1.00).',
@@ -126,6 +128,7 @@ export const RESULTS_TRANSLATIONS: Record<SupportedLanguage, ResultsCopy> = {
     uncertainty90: 'Intervalo de incertidumbre del modelo del 90 %',
     individualIqr: 'Rango intercuartílico del resultado individual',
     suitability: 'Adecuación de los datos al modelo',
+    suitabilityLevels: { high: 'Alta', moderate: 'Moderada', limited: 'Limitada' },
     questionsAnswered: (answered, total) => `${answered} de ${total} preguntas respondidas`,
     survivalCurveTitle: 'Curva de probabilidad de supervivencia acumulada S(t)',
     baselineCurveDescription: 'Muestra la curva de supervivencia de periodo de CDC/NCHS de EE. UU. de 2024 sin ajustes desde la edad actual (HR = 1,00).',
@@ -173,6 +176,7 @@ export const RESULTS_TRANSLATIONS: Record<SupportedLanguage, ResultsCopy> = {
     uncertainty90: 'Intervalle d’incertitude du modèle à 90 %',
     individualIqr: 'Intervalle interquartile du résultat individuel',
     suitability: 'Adéquation des données au modèle',
+    suitabilityLevels: { high: 'Élevée', moderate: 'Modérée', limited: 'Limitée' },
     questionsAnswered: (answered, total) => `${answered} / ${total} questions traitées`,
     survivalCurveTitle: 'Courbe de probabilité de survie cumulée S(t)',
     baselineCurveDescription: 'Affiche la courbe de survie de période américaine CDC/NCHS 2024 non ajustée à partir de l’âge actuel (HR = 1,00).',
@@ -220,6 +224,7 @@ export const RESULTS_TRANSLATIONS: Record<SupportedLanguage, ResultsCopy> = {
     uncertainty90: '模型 90% 不确定性区间',
     individualIqr: '个体结果四分位距',
     suitability: '模型与数据适配度',
+    suitabilityLevels: { high: '高', moderate: '中等', limited: '有限' },
     questionsAnswered: (answered, total) => `已回答 ${answered} / ${total} 个问题`,
     survivalCurveTitle: '累积生存概率曲线 S(t)',
     baselineCurveDescription: '显示从当前年龄开始的美国 2024 年 CDC/NCHS 未调整时期生存曲线（HR = 1.00）。',
@@ -267,6 +272,7 @@ export const RESULTS_TRANSLATIONS: Record<SupportedLanguage, ResultsCopy> = {
     uncertainty90: '90%-й интервал неопределённости модели',
     individualIqr: 'Межквартильный диапазон индивидуального результата',
     suitability: 'Соответствие модели данным',
+    suitabilityLevels: { high: 'Высокое', moderate: 'Умеренное', limited: 'Ограниченное' },
     questionsAnswered: (answered, total) => `Дано ответов: ${answered} из ${total}`,
     survivalCurveTitle: 'Кривая накопленной вероятности выживания S(t)',
     baselineCurveDescription: 'Показывает нескорректированную периодную кривую выживаемости США CDC/NCHS за 2024 год, начиная с текущего возраста (HR = 1,00).',
